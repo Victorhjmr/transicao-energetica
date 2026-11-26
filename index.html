@@ -3,28 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Transição Energética Justa &amp; Comunidades de Energia | Mestrado Cidadania Global</title>
+  <title>Energia Renovável &amp; Cidadania | Transição para uma Cidadania Global Sustentável</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-cream: #fffdf7;
-      --bg-warm: #fff6e5;
-      --ink: #16232e;
-      --muted: #4b5d6b;
-      --teal: #0d9488;
-      --teal-dark: #0f766e;
-      --sun: #f59e0b;
-      --sun-bright: #fbbf24;
-      --coral: #f97316;
-      --sky: #0284c7;
-      --plum: #7c3aed;
-      --rose: #e11d48;
-      --card: #ffffff;
-      --line: rgba(22, 35, 46, 0.1);
-      --shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
-      --radius: 22px;
+      --bg: #f4f7f9;
+      --surface: #ffffff;
+      --surface-soft: #eef3f7;
+      --navy: #0b2545;
+      --navy-2: #134074;
+      --teal: #0e8a7d;
+      --teal-bright: #14b8a6;
+      --amber: #e59a00;
+      --ink: #16222c;
+      --muted: #526473;
+      --line: rgba(11, 37, 69, 0.11);
+      --shadow: 0 12px 32px rgba(11, 37, 69, 0.08);
+      --radius: 18px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -33,31 +30,28 @@
     body {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       background:
-        radial-gradient(circle at 8% 6%, rgba(251, 191, 36, 0.24), transparent 36%),
-        radial-gradient(circle at 92% 12%, rgba(13, 148, 136, 0.18), transparent 38%),
-        radial-gradient(circle at 50% 88%, rgba(249, 115, 22, 0.14), transparent 42%),
-        var(--bg-cream);
+        linear-gradient(180deg, rgba(14, 138, 125, 0.05) 0%, rgba(244, 247, 249, 0.9) 28%, var(--bg) 100%);
       color: var(--ink);
-      line-height: 1.62;
+      line-height: 1.65;
       overflow-x: hidden;
     }
 
-    h1, h2, h3, .font-display {
-      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
-      letter-spacing: -0.01em;
+    h1, h2, h3, .font-head {
+      font-family: 'Montserrat', 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.02em;
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      backdrop-filter: blur(14px);
-      background: rgba(255, 253, 247, 0.88);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
 
     .nav-wrap {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0.85rem 1.25rem;
       display: flex;
@@ -72,21 +66,20 @@
       align-items: center;
       gap: 0.65rem;
       text-decoration: none;
-      color: var(--ink);
-      font-weight: 700;
-      font-size: 1.05rem;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.98rem;
     }
 
-    .brand-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--sun-bright), var(--coral), var(--teal));
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--navy), var(--teal));
+      color: #fff;
       display: grid;
       place-items: center;
-      color: #fff;
-      font-size: 1.2rem;
-      box-shadow: 0 6px 16px rgba(249, 115, 22, 0.28);
+      font-size: 1.05rem;
     }
 
     nav ul { list-style: none; display: flex; gap: 0.35rem; flex-wrap: wrap; }
@@ -95,240 +88,276 @@
       text-decoration: none;
       color: var(--ink);
       font-weight: 600;
-      font-size: 0.88rem;
-      padding: 0.45rem 0.8rem;
-      border-radius: 999px;
+      font-size: 0.86rem;
+      padding: 0.45rem 0.78rem;
+      border-radius: 8px;
       transition: all 0.2s ease;
     }
 
-    nav a:hover { background: var(--bg-warm); color: var(--teal-dark); }
+    nav a:hover { background: var(--surface-soft); color: var(--teal); }
 
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 1.25rem; }
-    section { padding: 3.1rem 0; }
-
-    .hero { padding: 2.6rem 0 1.6rem; }
-    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 2rem; align-items: center; }
-    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
-
-    .pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
-
-    .pill {
-      display: inline-flex;
+    .hero-banner {
+      position: relative;
+      min-height: 460px;
+      display: flex;
       align-items: center;
-      gap: 0.4rem;
+      color: #fff;
+      background:
+        linear-gradient(105deg, rgba(11, 37, 69, 0.88) 0%, rgba(19, 64, 116, 0.74) 52%, rgba(14, 138, 125, 0.65) 100%),
+        url("https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+      border-bottom: 4px solid var(--teal-bright);
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; }
+
+    .hero-content {
+      max-width: 720px;
+      padding: 3.5rem 0;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       padding: 0.35rem 0.85rem;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      background: #fff;
-      border: 1.5px solid rgba(13, 148, 136, 0.25);
-      color: var(--teal-dark);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
     }
 
-    .pill.warm { border-color: rgba(245, 158, 11, 0.4); color: #b45309; background: #fffbeb; }
-
-    h1 { font-size: clamp(2.1rem, 4.4vw, 3.3rem); line-height: 1.12; margin-bottom: 1rem; }
-    h1 span.highlight {
-      background: linear-gradient(120deg, var(--teal), var(--sky), var(--coral));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+    .hero-banner h1 {
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      line-height: 1.14;
+      margin-bottom: 1rem;
     }
 
-    .hero p.lead { font-size: 1.04rem; color: var(--muted); margin-bottom: 1.4rem; }
-    .cta-group { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+    .hero-banner p {
+      font-size: 1.04rem;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      padding: 0.78rem 1.3rem;
-      border-radius: 16px;
+      padding: 0.75rem 1.25rem;
+      border-radius: 10px;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       text-decoration: none;
       border: none;
       cursor: pointer;
-      transition: transform 0.18s ease;
+      transition: transform 0.18s ease, background 0.2s ease;
     }
 
     .btn:hover { transform: translateY(-2px); }
-    .btn-primary { background: linear-gradient(135deg, var(--teal), var(--sky)); color: #fff; box-shadow: 0 10px 24px rgba(13, 148, 136, 0.25); }
-    .btn-secondary { background: #fff; color: var(--ink); border: 2px solid var(--line); box-shadow: var(--shadow); }
+    .btn-primary { background: var(--teal-bright); color: var(--navy); }
+    .btn-outline { background: rgba(255, 255, 255, 0.12); color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.45); }
+    .btn-light { background: var(--surface); color: var(--navy); border: 1.5px solid var(--line); }
 
-    .hero-visual {
-      background: linear-gradient(160deg, #ecfeff 0%, #fef9c3 52%, #ffedd5 100%);
-      border-radius: 28px;
-      padding: 1.35rem;
+    section { padding: 3.4rem 0; }
+
+    .sec-head { margin-bottom: 1.75rem; max-width: 780px; }
+    .sec-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+      margin-bottom: 0.35rem;
+    }
+    h2 { font-size: clamp(1.55rem, 2.8vw, 2.15rem); color: var(--navy); margin-bottom: 0.5rem; }
+    .sec-sub { color: var(--muted); font-size: 0.98rem; }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      border: 1px solid var(--line);
       box-shadow: var(--shadow);
     }
 
-    .hero-photo { width: 100%; height: 240px; object-fit: cover; border-radius: 20px; display: block; margin-bottom: 1rem; }
-    .kpi-mini-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.7rem; }
-
-    .kpi-mini {
-      background: rgba(255, 255, 255, 0.92);
-      border-radius: 16px;
-      padding: 0.75rem 0.9rem;
-    }
-
-    .kpi-mini strong { display: block; font-family: 'Fredoka', sans-serif; font-size: 1.25rem; color: var(--teal-dark); }
-    .kpi-mini span { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
-
-    .manifesto-card {
-      background: linear-gradient(135deg, #ffffff 0%, #fffbeb 55%, #f0fdfa 100%);
-      border-radius: 28px;
-      padding: 2rem;
-      border: 2px solid rgba(13, 148, 136, 0.18);
-      box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 1.35fr 0.75fr;
-      gap: 1.75rem;
-      align-items: center;
-    }
-    @media (max-width: 880px) { .manifesto-card { grid-template-columns: 1fr; } }
-
-    .manifesto-text p {
-      color: var(--ink);
-      font-size: 1.02rem;
-      margin-bottom: 0.9rem;
-    }
-
-    .manifesto-text p:last-child { margin-bottom: 0; }
-
-    .manifesto-aside {
-      background: #fff;
-      border-radius: 22px;
-      padding: 1.35rem;
-      border: 1.5px solid rgba(245, 158, 11, 0.3);
-    }
-
-    .manifesto-aside ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-      margin-top: 0.65rem;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .sec-head { margin-bottom: 1.7rem; max-width: 780px; }
-    .sec-kicker { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--coral); margin-bottom: 0.3rem; }
-    h2 { font-size: clamp(1.65rem, 3vw, 2.3rem); line-height: 1.18; margin-bottom: 0.55rem; }
-    .sec-desc { color: var(--muted); font-size: 1rem; }
-
-    .card { background: var(--card); border-radius: var(--radius); padding: 1.5rem; border: 1px solid var(--line); box-shadow: var(--shadow); }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.35rem; }
-    @media (max-width: 900px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.35rem; }
+    @media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
-    .p-tabs { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.3rem; }
-    .p-tab {
-      padding: 0.65rem 1.1rem;
+    .slideshow-card { display: grid; grid-template-columns: 1.25fr 0.9fr; gap: 1.5rem; align-items: center; }
+    @media (max-width: 900px) { .slideshow-card { grid-template-columns: 1fr; } }
+
+    .slide-frame {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      height: 310px;
+      background: var(--navy);
+    }
+
+    .slide-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.25s ease;
+    }
+
+    .slide-badge {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: rgba(11, 37, 69, 0.86);
+      color: #fff;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .slide-dots { display: flex; gap: 0.45rem; margin-top: 0.85rem; align-items: center; flex-wrap: wrap; }
+    .dot-btn {
+      width: 28px;
+      height: 7px;
       border-radius: 999px;
-      border: 2px solid transparent;
-      background: #fff;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 0.98rem;
-      font-weight: 600;
+      border: none;
+      background: #cbd5e1;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
       transition: all 0.2s ease;
     }
+    .dot-btn.active { width: 42px; background: var(--teal); }
 
-    .p-tab:hover { transform: translateY(-2px); }
-    .p-tab.active { color: #fff; transform: translateY(-2px); }
+    .p-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.2rem; }
+    .p-tab {
+      padding: 0.6rem 1.05rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--navy);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .p-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
 
-    .p-showcase {
-      border-radius: 26px;
-      padding: 1.75rem;
-      background: #fff;
-      border: 2px solid var(--line);
-      box-shadow: var(--shadow);
+    .polar-featured {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 1.5rem;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
       align-items: center;
+      padding: 2rem;
     }
-    @media (max-width: 850px) { .p-showcase { grid-template-columns: 1fr; } }
+    @media (max-width: 960px) { .polar-featured { grid-template-columns: 1fr; } }
 
-    .ods-chip-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.9rem; }
-    .ods-chip { padding: 0.3rem 0.7rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: var(--bg-warm); border: 1px solid rgba(22, 35, 46, 0.12); }
-
-    .polar-layout { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.6rem; align-items: center; }
-    @media (max-width: 920px) { .polar-layout { grid-template-columns: 1fr; } }
-    .polar-box { display: flex; flex-direction: column; align-items: center; text-align: center; }
-
-    .polar-tooltip {
-      margin-top: 0.8rem;
-      padding: 0.65rem 1rem;
-      border-radius: 14px;
-      background: var(--bg-warm);
-      font-size: 0.86rem;
-      font-weight: 600;
-      min-height: 46px;
+    .polar-stage {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      width: 100%;
+      text-align: center;
     }
 
-    .stepper-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin-bottom: 1.2rem; }
-    @media (max-width: 760px) { .stepper-buttons { grid-template-columns: repeat(2, 1fr); } }
+    .polar-readout {
+      margin-top: 1rem;
+      padding: 0.8rem 1.1rem;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+      width: 100%;
+      max-width: 440px;
+    }
 
-    .step-btn { padding: 0.9rem; border-radius: 18px; border: 2px solid var(--line); background: #fff; text-align: left; cursor: pointer; transition: all 0.2s ease; }
-    .step-btn .step-num { display: inline-block; font-family: 'Fredoka', sans-serif; font-size: 0.8rem; padding: 0.15rem 0.55rem; border-radius: 999px; background: var(--bg-warm); color: var(--coral); margin-bottom: 0.35rem; font-weight: 700; }
-    .step-btn strong { display: block; font-size: 0.93rem; }
-    .step-btn.active { border-color: var(--teal); background: linear-gradient(135deg, #f0fdfa, #fffbeb); }
-    .step-btn.active .step-num { background: var(--teal); color: #fff; }
+    .metric-mini {
+      background: var(--surface-soft);
+      border-radius: 14px;
+      padding: 1rem;
+      border: 1px solid var(--line);
+    }
+    .metric-mini strong { display: block; font-family: 'Montserrat', sans-serif; font-size: 1.35rem; color: var(--navy); }
+    .metric-mini span { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin-bottom: 1.1rem; }
+    @media (max-width: 800px) { .steps-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .step-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 0.9rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .step-card.active { border-color: var(--teal); background: #f0fdfa; }
+    .step-card small { display: block; font-weight: 800; color: var(--teal); margin-bottom: 0.25rem; text-transform: uppercase; font-size: 0.72rem; }
+    .step-card strong { font-size: 0.9rem; color: var(--navy); }
 
     .sim-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 1.5rem; align-items: start; }
     @media (max-width: 900px) { .sim-grid { grid-template-columns: 1fr; } }
-    .control-group { margin-bottom: 1.15rem; }
-    .control-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-bottom: 0.4rem; font-weight: 700; font-size: 0.92rem; }
-    .val-badge { background: var(--teal); color: #fff; padding: 0.2rem 0.65rem; border-radius: 999px; font-size: 0.85rem; font-family: 'Fredoka', sans-serif; }
-    input[type="range"] { width: 100%; accent-color: var(--coral); cursor: pointer; }
 
-    .results-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
-    .res-box { background: linear-gradient(160deg, #ffffff, #f8fafc); border-radius: 18px; padding: 1rem; border: 1.5px solid var(--line); }
-    .res-box .num { font-family: 'Fredoka', sans-serif; font-size: 1.5rem; color: var(--teal-dark); line-height: 1.15; }
-    .res-box .lbl { font-size: 0.8rem; color: var(--muted); font-weight: 600; margin-top: 0.25rem; }
+    .field { margin-bottom: 1.15rem; }
+    .field-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; font-weight: 700; font-size: 0.9rem; }
+    .badge { background: var(--navy); color: #fff; padding: 0.2rem 0.65rem; border-radius: 8px; font-size: 0.82rem; font-weight: 700; }
+    input[type="range"] { width: 100%; accent-color: var(--teal); cursor: pointer; }
 
-    .fun-strip {
-      background: linear-gradient(120deg, #fef3c7, #e0f2fe, #fce7f3);
-      border-radius: 26px;
-      padding: 1.45rem;
-      border: 1.5px solid rgba(22, 35, 46, 0.08);
-      margin-top: 1.3rem;
+    .res-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
+    .res-item { background: var(--surface-soft); border-radius: 14px; padding: 1rem; border: 1px solid var(--line); }
+    .res-item .val { font-family: 'Montserrat', sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--teal); }
+    .res-item .lbl { font-size: 0.8rem; color: var(--muted); font-weight: 600; margin-top: 0.2rem; }
+
+    .note-box {
+      margin-top: 0.9rem;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border-left: 4px solid var(--navy-2);
+      font-size: 0.82rem;
+      color: var(--muted);
     }
 
-    .curiosity-banner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .vid-card { background: var(--surface); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); display: flex; flex-direction: column; }
+    .vid-card img { width: 100%; height: 180px; object-fit: cover; }
+    .vid-body { padding: 1.15rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 0.7rem; }
+    .vid-link { color: var(--navy-2); font-weight: 700; text-decoration: none; font-size: 0.88rem; }
+    .vid-link:hover { text-decoration: underline; color: var(--teal); }
 
-    .video-card { background: #fff; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); display: flex; flex-direction: column; }
-    .video-thumb { width: 100%; height: 175px; object-fit: cover; background: #0f172a; }
-    .video-body { padding: 1.15rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem; }
-    .video-link { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--rose); font-weight: 800; text-decoration: none; font-size: 0.88rem; }
-    .video-link:hover { text-decoration: underline; }
+    footer {
+      background: var(--navy);
+      color: rgba(255, 255, 255, 0.88);
+      padding: 2.5rem 0;
+      margin-top: 2rem;
+    }
 
-    footer { margin-top: 2.5rem; padding: 2.2rem 0 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; }
-    .source-note { margin-top: 0.9rem; padding: 0.85rem 1rem; border-radius: 14px; background: #f8fafc; border-left: 4px solid var(--sky); font-size: 0.82rem; color: var(--muted); }
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .team-list { list-style: none; margin-top: 0.35rem; font-size: 0.92rem; line-height: 1.7; }
   </style>
 </head>
 <body>
   <header>
     <div class="nav-wrap">
-      <a href="#topo" class="brand">
-        <span class="brand-badge">☀️</span>
-        <span>Transição Energética Justa</span>
+      <a href="#inicio" class="brand">
+        <span class="brand-mark">⚡</span>
+        <span>Energia Renovável &amp; Cidadania</span>
       </a>
-      <nav aria-label="Navegação principal">
+      <nav aria-label="Menu principal">
         <ul>
-          <li><a href="#ponto-partida">Ponto de Partida</a></li>
+          <li><a href="#territorios">Territórios &amp; Casas</a></li>
           <li><a href="#cinco-ps">5 Ps &amp; ODS</a></li>
-          <li><a href="#telheiras">CER Telheiras</a></li>
-          <li><a href="#criar-cer">Como Criar CER</a></li>
+          <li><a href="#grafico-ods">Gráfico Polar ODS</a></li>
+          <li><a href="#criar-cer">Criar uma CER</a></li>
           <li><a href="#simulador">Simulador</a></li>
           <li><a href="#videos">Vídeos</a></li>
         </ul>
@@ -336,92 +365,60 @@
     </div>
   </header>
 
-  <main id="topo">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="pill-row">
-            <span class="pill">🌱 Cidadania Global Sustentável</span>
-            <span class="pill warm">🏠 Moradias &amp; Justiça Social</span>
-          </div>
-          <h1>Energia limpa e justa para as <span class="highlight">pessoas e bairros</span></h1>
-          <p class="lead">
-            Uma plataforma interativa para explorar como tornar as habitações mais confortáveis, enfrentar a pobreza energética e construir Comunidades de Energia Renovável que não deixem nenhuma família para trás.
+  <main id="inicio">
+    <section class="hero-banner">
+      <div class="container">
+        <div class="hero-content">
+          <span class="hero-tag">Transição Energética · Justiça Social · Cidadania Global</span>
+          <h1>Energia limpa ao alcance das pessoas, das casas e dos territórios</h1>
+          <p>
+            A transição energética vai muito além da troca de fontes de energia: passa pelo conforto nas moradias, pelo combate à pobreza energética, pela autonomia de comunidades remotas e pela participação ativa dos cidadãos na construção de soluções justas.
           </p>
-          <div class="cta-group">
-            <a href="#simulador" class="btn btn-primary">⚡ Explorar Simulador</a>
-            <a href="#criar-cer" class="btn btn-secondary">🤝 Como Criar uma CER</a>
-          </div>
-
-          <div class="fun-strip">
-            <div class="curiosity-banner">
-              <div>
-                <strong style="display:block; font-size:0.8rem; text-transform:uppercase; color:#b45309; letter-spacing:0.05em;">💡 Sabia que? · Curiosidade</strong>
-                <p id="curiosity-text" style="font-size:0.93rem; font-weight:600; margin-top:0.2rem;">
-                  Nas moradias, os desafios incluem custos energéticos, isolamento e barreiras como o arrendamento ou condomínios — por isso a partilha comunitária ajuda quem não consegue investir sozinho.
-                </p>
-              </div>
-              <button type="button" class="btn btn-secondary" id="next-curiosity-btn" style="padding:0.55rem 1rem; font-size:0.85rem;">
-                🔄 Outra curiosidade
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-visual">
-          <img
-            src="https://odslocal.pt/upload/185e7a59-e3d3-4a83-ae6c-5a1503fb8c02.JPG"
-            alt="Primeiro sistema solar fotovoltaico da CER Telheiras/Lumiar"
-            class="hero-photo"
-          />
-          <div class="kpi-mini-grid">
-            <div class="kpi-mini">
-              <strong>7,15 kWp</strong>
-              <span>13 painéis · Piloto Telheiras</span>
-            </div>
-            <div class="kpi-mini">
-              <strong>11 MWh/ano</strong>
-              <span>Produção anual (ODSlocal)</span>
-            </div>
-            <div class="kpi-mini">
-              <strong>17 → +60</strong>
-              <span>Membros iniciais &amp; expansão</span>
-            </div>
-            <div class="kpi-mini">
-              <strong>3 famílias</strong>
-              <span>Apoio gratuito contra pobreza energética</span>
-            </div>
+          <div class="btn-row">
+            <a href="#grafico-ods" class="btn btn-primary">🎯 Explorar Gráfico dos 17 ODS</a>
+            <a href="#simulador" class="btn btn-outline">⚙️ Abrir Simulador</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="ponto-partida" style="padding-top:1.4rem;">
+    <section id="territorios">
       <div class="container">
-        <div class="manifesto-card">
-          <div class="manifesto-text">
-            <div class="sec-kicker">O Nosso Ponto de Partida</div>
-            <h2 style="margin-bottom:0.85rem;">Porque escolhemos a Transição Energética?</h2>
-            <p>
-              Escolhemos a <strong>Transição Energética</strong> por ser um tema que nos permite cruzar questões ambientais, sociais e económicas no dia a dia das pessoas. Mais do que mudar a forma como produzimos eletricidade e combater as alterações climáticas, a questão central é: <strong>será que todas as famílias têm condições para acompanhar esta mudança?</strong>
-            </p>
-            <p>
-              Nem todos os agregados ou bairros têm possibilidades financeiras — ou sequer telhado próprio — para investir em painéis solares, isolamento ou equipamentos mais eficientes. Por isso, queremos perceber como acelerar esta transição nas habitações sem agravar as desigualdades sociais.
-            </p>
-            <p>
-              Ao longo deste espaço exploramos os custos da energia, as barreiras reais das famílias, as políticas públicas e a participação comunitária — ligando os <strong>5 Ps</strong>, desde a proteção do <strong>Planeta</strong> e o bem-estar das <strong>Pessoas</strong> até à <strong>Prosperidade</strong>, à <strong>Paz</strong> e às <strong>Parcerias</strong> necessárias para uma transição justa.
-            </p>
+        <div class="sec-head">
+          <div class="sec-eyebrow">Realidades em Movimento</div>
+          <h2>Coberturas urbanas, comunidades remotas e cidadania</h2>
+          <p class="sec-sub">
+            As imagens alternam automaticamente a cada 2 segundos para ilustrar diferentes contextos de acesso à energia renovável e participação comunitária.
+          </p>
+        </div>
+
+        <div class="card slideshow-card">
+          <div>
+            <div class="slide-frame">
+              <img id="slide-img" src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1200&q=80" alt="Telhados de edifícios com painéis solares" />
+              <span class="slide-badge" id="slide-badge">1 / 4 · Telhados de edifícios e partilha local</span>
+            </div>
+            <div class="slide-dots">
+              <button type="button" class="dot-btn active" data-slide="0" aria-label="Imagem 1"></button>
+              <button type="button" class="dot-btn" data-slide="1" aria-label="Imagem 2"></button>
+              <button type="button" class="dot-btn" data-slide="2" aria-label="Imagem 3"></button>
+              <button type="button" class="dot-btn" data-slide="3" aria-label="Imagem 4"></button>
+              <button type="button" class="btn btn-light" id="toggle-slide-btn" style="padding:0.35rem 0.75rem; font-size:0.78rem; margin-left:auto;">
+                ⏸ Pausar (2s)
+              </button>
+            </div>
           </div>
-          <div class="manifesto-aside">
-            <strong style="font-family:'Fredoka',sans-serif; font-size:1.1rem; color:var(--teal-dark);">
-              🧭 O que vais encontrar aqui
-            </strong>
-            <ul>
-              <li>✅ Conexão prática entre os 5 Ps e os 17 ODS</li>
-              <li>✅ Gráfico polar com dados da CER Telheiras/Lumiar</li>
-              <li>✅ Guia interativo para criar uma CER no bairro</li>
-              <li>✅ Simulador paramétrico e vídeos selecionados</li>
-            </ul>
+
+          <div>
+            <h3 id="slide-title" style="font-size:1.25rem; color:var(--navy); margin-bottom:0.5rem;">
+              Telhados de edifícios e autoconsumo coletivo
+            </h3>
+            <p id="slide-desc" style="color:var(--muted); margin-bottom:1rem;">
+              Aproveitar coberturas de prédios, escolas e espaços comunitários permite gerar eletricidade limpa na cidade sem ocupar novos solos e ajuda moradores sem telhado próprio a reduzir custos energéticos.
+            </p>
+            <div class="note-box" style="margin-top:0;">
+              <strong>Por que importa para a cidadania:</strong> Famílias em casas arrendadas, prédios partilhados ou regiões isoladas enfrentam barreiras específicas de investimento e infraestrutura que exigem soluções coletivas e políticas públicas inclusivas.
+            </div>
           </div>
         </div>
       </div>
@@ -430,90 +427,90 @@
     <section id="cinco-ps">
       <div class="container">
         <div class="sec-head">
-          <div class="sec-kicker">Abordagem Sistémica · Tópico 2</div>
-          <h2>Os 5 Ps na Transição Energética Justa</h2>
-          <p class="sec-desc">
-            Explora cada “P” para ver como a justiça nas habitações, a participação comunitária e os ODS se ligam numa mesma rede.
+          <div class="sec-eyebrow">Visão Sistémica · Agenda 2030</div>
+          <h2>Os 5 Ps na transição energética justa</h2>
+          <p class="sec-sub">
+            Selecione cada eixo para observar como a transição energética se conecta às pessoas, ao planeta, à prosperidade, às instituições e às parcerias.
           </p>
         </div>
 
         <div class="p-tabs" role="tablist">
-          <button class="p-tab active" data-p="pessoas" style="border-color:#e11d48; background:#e11d48; color:#fff;" data-color="#e11d48">💛 Pessoas</button>
-          <button class="p-tab" data-p="planeta" style="border-color:#0d9488;" data-color="#0d9488">🌍 Planeta</button>
-          <button class="p-tab" data-p="prosperidade" style="border-color:#d97706;" data-color="#d97706">⚡ Prosperidade</button>
-          <button class="p-tab" data-p="paz" style="border-color:#0284c7;" data-color="#0284c7">⚖️ Paz &amp; Instituições</button>
-          <button class="p-tab" data-p="parcerias" style="border-color:#7c3aed;" data-color="#7c3aed">🤝 Parcerias</button>
+          <button class="p-tab active" data-p="pessoas">Pessoas</button>
+          <button class="p-tab" data-p="planeta">Planeta</button>
+          <button class="p-tab" data-p="prosperidade">Prosperidade</button>
+          <button class="p-tab" data-p="paz">Paz &amp; Instituições</button>
+          <button class="p-tab" data-p="parcerias">Parcerias</button>
         </div>
 
-        <div class="p-showcase">
-          <div>
-            <span class="pill" id="p-kicker" style="margin-bottom:0.6rem; color:#e11d48;">Pilar Pessoas</span>
-            <h3 id="p-title" style="font-size:1.55rem; margin-bottom:0.6rem;">Conforto térmico e justiça dentro de casa</h3>
-            <p id="p-body" style="color:var(--muted);">
-              Colocar as pessoas no centro significa apoiar famílias com dificuldades para aquecer ou arrefecer a casa e reduzir custos energéticos. Modelos comunitários permitem incluir agregados vulneráveis sem exigir investimento inicial.
-            </p>
-            <div class="ods-chip-row" id="p-ods">
-              <span class="ods-chip">ODS 1 · Erradicar a Pobreza</span>
-              <span class="ods-chip">ODS 3 · Saúde e Bem-Estar</span>
-              <span class="ods-chip">ODS 4 · Educação / Literacia</span>
-              <span class="ods-chip">ODS 5 · Igualdade</span>
+        <div class="card">
+          <div class="grid-2" style="align-items:center;">
+            <div>
+              <span class="sec-eyebrow" id="p-label">Eixo · Pessoas</span>
+              <h3 id="p-heading" style="font-size:1.35rem; color:var(--navy); margin-bottom:0.55rem;">
+                Conforto nas habitações e combate à pobreza energética
+              </h3>
+              <p id="p-text" style="color:var(--muted);">
+                Muitos lares enfrentam dificuldades para manter uma temperatura confortável ou pagar faturas elevadas. Modelos comunitários e apoios diretos ajudam a proteger agregados vulneráveis sem exigir investimento inicial elevado.
+              </p>
             </div>
-          </div>
-          <div class="card" style="background:var(--bg-warm); box-shadow:none;">
-            <strong style="display:block; font-size:0.82rem; text-transform:uppercase; color:var(--coral); margin-bottom:0.4rem;">
-              Ligação Prática
-            </strong>
-            <p id="p-local" style="font-size:0.93rem; font-weight:600;">
-              Apoio a famílias em pobreza energética (como as 3 famílias apoiadas gratuitamente na CER Telheiras), combate a barreiras de liquidez e programas diretos como o Vale Eficiência.
-            </p>
+            <div class="metric-mini">
+              <strong style="font-size:0.85rem; text-transform:uppercase; color:var(--teal); margin-bottom:0.35rem;">
+                Foco na prática
+              </strong>
+              <span id="p-focus" style="font-size:0.93rem; color:var(--ink);">
+                Inclusão de famílias em situação de pobreza energética, literacia energética e acesso a soluções que não dependam apenas de capital próprio.
+              </span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="telheiras">
+    <section id="grafico-ods">
       <div class="container">
         <div class="sec-head">
-          <div class="sec-kicker">Caso Real em Lisboa · ODSlocal (ID 1566)</div>
-          <h2>Gráfico Polar dos 17 ODS: CER Telheiras/Lumiar</h2>
-          <p class="sec-desc">
-            Passa o rato ou clica num dos 17 segmentos para consultar o contributo relativo registado na ficha da CER Telheiras/Lumiar.
+          <div class="sec-eyebrow">Visualização Interativa · 17 ODS</div>
+          <h2>Gráfico polar de contributo para os ODS</h2>
+          <p class="sec-sub">
+            Passe o cursor ou toque em qualquer segmento para ver o nível de contribuição registado na referência da CER Telheiras/Lumiar no ODSlocal, e <strong>clique no segmento para abrir a página desse ODS no ODSlocal</strong>.
           </p>
         </div>
 
-        <div class="card polar-layout">
-          <div class="polar-box">
-            <svg id="polar-svg" width="320" height="320" viewBox="-170 -170 340 340" role="img" aria-label="Gráfico polar dos 17 ODS da CER Telheiras/Lumiar"></svg>
-            <div class="polar-tooltip" id="polar-info">
-              Passa o cursor ou toca num segmento dos 17 ODS para ver os detalhes.
+        <div class="card polar-featured">
+          <div class="polar-stage">
+            <svg id="polar-chart" width="420" height="420" viewBox="-170 -170 340 340" style="max-width:100%; height:auto;" role="img" aria-label="Gráfico polar interativo dos 17 Objetivos de Desenvolvimento Sustentável"></svg>
+            <div class="polar-readout" id="polar-readout">
+              Passe o cursor num ODS para detalhes ou clique para abrir no ODSlocal.
             </div>
           </div>
 
           <div>
-            <h3 style="font-size:1.35rem; margin-bottom:0.65rem;">O que este caso ilustra</h3>
+            <h3 style="font-size:1.3rem; color:var(--navy); margin-bottom:0.65rem;">
+              Como ler este gráfico circular
+            </h3>
             <p style="color:var(--muted); margin-bottom:1rem;">
-              Promovida pela Parceria Local de Telheiras e pela Junta de Freguesia do Lumiar (com apoio técnico de parceiros como Coopérnico e CENSE NOVA-FCT), a CER Telheiras combina geração solar local, partilha entre vizinhos e inclusão social.
+              Cada raio representa a intensidade relativa associada a cada Objetivo de Desenvolvimento Sustentável (escala de 0 a 5), com base nos dados estruturados da ficha pública da CER Telheiras/Lumiar (ID 1566) no ODSlocal. Ao clicar num número de 1 a 17, a página do respetivo ODS abre numa nova aba.
             </p>
-            <div class="grid-2" style="gap:0.8rem;">
-              <div class="res-box">
-                <div class="num">ODS 7 &amp; 13</div>
-                <div class="lbl">Pontuação 5/5: energia limpa e ação climática</div>
+            <div class="res-grid" style="margin-bottom:0.8rem;">
+              <div class="res-item">
+                <div class="val">ODS 7 &amp; 13</div>
+                <div class="lbl">Destaque máximo (5/5)</div>
               </div>
-              <div class="res-box">
-                <div class="num">ODS 11</div>
-                <div class="lbl">Pontuação 4/5: comunidades sustentáveis</div>
+              <div class="res-item">
+                <div class="val">ODS 11</div>
+                <div class="lbl">Comunidades sustentáveis (4/5)</div>
               </div>
-              <div class="res-box">
-                <div class="num">ODS 1, 9 &amp; 12</div>
-                <div class="lbl">Pontuação 2/5: pobreza, inovação e consumo</div>
+              <div class="res-item">
+                <div class="val">ODS 1, 9 &amp; 12</div>
+                <div class="lbl">Apoio social, inovação e consumo (2/5)</div>
               </div>
-              <div class="res-box">
-                <div class="num">2,3 t CO₂ eq./ano</div>
-                <div class="lbl">Redução anual estimada no piloto</div>
+              <div class="res-item">
+                <div class="val">ODS 3, 8 &amp; 10</div>
+                <div class="lbl">Saúde, trabalho e desigualdades (1/5)</div>
               </div>
             </div>
-            <div class="source-note">
-              <strong>Fonte:</strong> Ficha pública <em>Comunidade de Energia Renovável de Telheiras/Lumiar</em> (ID 1566) no ODSlocal. Os valores não são uma leitura em direto.
+            <div class="note-box">
+              <strong>Origem dos dados:</strong> Parâmetros extraídos da ficha pública do projeto na plataforma ODSlocal (não constituem medição em tempo real).
             </div>
           </div>
         </div>
@@ -523,41 +520,38 @@
     <section id="criar-cer">
       <div class="container">
         <div class="sec-head">
-          <div class="sec-kicker">Guia Prático</div>
-          <h2>Como criar uma Comunidade de Energia Renovável (CER)?</h2>
-          <p class="sec-desc">
-            Criar uma CER junta organização comunitária, regras de partilha, enquadramento legal e atenção às barreiras que afetam moradores em casas arrendadas ou com menos recursos.
+          <div class="sec-eyebrow">Organização Coletiva</div>
+          <h2>Como criar uma Comunidade de Energia Renovável?</h2>
+          <p class="sec-sub">
+            Um percurso simples para transformar a vontade de moradores, associações, escolas ou municípios em energia partilhada e justa.
           </p>
         </div>
 
-        <div class="stepper-buttons">
-          <button class="step-btn active" data-step="0">
-            <span class="step-num">Etapa 1</span>
-            <strong>Vizinhos, casas &amp; coberturas</strong>
+        <div class="steps-grid">
+          <button type="button" class="step-card active" data-step="0">
+            <small>Passo 1</small>
+            <strong>Articular a comunidade</strong>
           </button>
-          <button class="step-btn" data-step="1">
-            <span class="step-num">Etapa 2</span>
-            <strong>Regras &amp; partilha justa</strong>
+          <button type="button" class="step-card" data-step="1">
+            <small>Passo 2</small>
+            <strong>Definir regras justas</strong>
           </button>
-          <button class="step-btn" data-step="2">
-            <span class="step-num">Etapa 3</span>
-            <strong>Registo &amp; apoio local</strong>
+          <button type="button" class="step-card" data-step="2">
+            <small>Passo 3</small>
+            <strong>Registar e licenciar</strong>
           </button>
-          <button class="step-btn" data-step="3">
-            <span class="step-num">Etapa 4</span>
-            <strong>Acompanhar &amp; ampliar</strong>
+          <button type="button" class="step-card" data-step="3">
+            <small>Passo 4</small>
+            <strong>Partilhar e acompanhar</strong>
           </button>
         </div>
 
         <div class="card">
-          <h3 id="step-title" style="font-size:1.3rem; color:var(--teal-dark); margin-bottom:0.5rem;">
-            1. Reunir a comunidade e identificar telhados ou pontos de consumo
+          <h3 id="step-heading" style="font-size:1.2rem; color:var(--navy); margin-bottom:0.45rem;">
+            1. Reunir participantes e identificar coberturas adequadas
           </h3>
-          <p id="step-desc" style="color:var(--muted); margin-bottom:0.75rem;">
-            Moradores, associações, escolas, juntas de freguesia ou negócios próximos unem-se para produzir e partilhar energia. Em vez de depender de cada família instalar painéis sozinha, aproveitam-se coberturas adequadas e diferentes perfis de consumo ao longo do dia.
-          </p>
-          <p id="step-justice" style="font-size:0.9rem; font-weight:600;">
-            ⚖️ Justiça na prática: abrir participação mesmo a quem não tem capital inicial nem moradia própria.
+          <p id="step-body" style="color:var(--muted);">
+            Vizinhos, juntas de freguesia, associações locais, pequenas empresas ou instituições reúnem-se para instalar painéis em telhados disponíveis e partilhar a energia gerada, permitindo que famílias sem telhado ou sem capital inicial também participem.
           </p>
         </div>
       </div>
@@ -566,69 +560,69 @@
     <section id="simulador">
       <div class="container">
         <div class="sec-head">
-          <div class="sec-kicker">Simulador Interativo</div>
+          <div class="sec-eyebrow">Exploração de Cenários</div>
           <h2>Simulador de Impacto Comunitário</h2>
-          <p class="sec-desc">
-            Simula diferentes escalas a partir dos valores de referência da CER Telheiras (7,15 kWp) e da inclusão de famílias vulneráveis.
+          <p class="sec-sub">
+            Ajuste os valores para simular a produção anual, a redução estimada de emissões e a inclusão de famílias vulneráveis.
           </p>
         </div>
 
         <div class="sim-grid">
           <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.1rem;">
-              <h3 style="font-size:1.2rem;">Parâmetros</h3>
-              <button type="button" class="btn btn-secondary" id="reset-sim" style="padding:0.45rem 0.85rem; font-size:0.82rem;">
-                Repor (7,15 kWp)
+              <h3 style="font-size:1.15rem; color:var(--navy);">Parâmetros de simulação</h3>
+              <button type="button" class="btn btn-light" id="reset-sim-btn" style="padding:0.4rem 0.8rem; font-size:0.8rem;">
+                Repor base
               </button>
             </div>
 
-            <div class="control-group">
-              <div class="control-top">
-                <label for="power-slider">Potência Solar Instalada</label>
-                <span class="val-badge" id="power-val">7,15 kWp</span>
+            <div class="field">
+              <div class="field-top">
+                <label for="power-range">Potência fotovoltaica</label>
+                <span class="badge" id="power-out">7,15 kWp</span>
               </div>
-              <input type="range" id="power-slider" min="3" max="100" step="0.05" value="7.15" />
+              <input type="range" id="power-range" min="3" max="100" step="0.05" value="7.15" />
             </div>
 
-            <div class="control-group">
-              <div class="control-top">
-                <label for="members-slider">Participantes na Comunidade</label>
-                <span class="val-badge" id="members-val">17 membros</span>
+            <div class="field">
+              <div class="field-top">
+                <label for="members-range">Membros participantes</label>
+                <span class="badge" id="members-out">17 membros</span>
               </div>
-              <input type="range" id="members-slider" min="5" max="120" step="1" value="17" />
+              <input type="range" id="members-range" min="5" max="120" step="1" value="17" />
             </div>
 
-            <div class="control-group">
-              <div class="control-top">
-                <label for="vuln-slider">Famílias Vulneráveis Apoiadas</label>
-                <span class="val-badge" id="vuln-val" style="background:var(--coral);">3 famílias</span>
+            <div class="field">
+              <div class="field-top">
+                <label for="vuln-range">Famílias vulneráveis apoiadas</label>
+                <span class="badge" id="vuln-out" style="background:var(--teal);">3 famílias</span>
               </div>
-              <input type="range" id="vuln-slider" min="0" max="30" step="1" value="3" />
+              <input type="range" id="vuln-range" min="0" max="30" step="1" value="3" />
             </div>
           </div>
 
           <div class="card">
-            <h3 style="font-size:1.2rem; margin-bottom:1rem;">Projeção Paramétrica</h3>
-            <div class="results-grid">
-              <div class="res-box">
-                <div class="num" id="out-mwh">11,0 MWh/ano</div>
-                <div class="lbl">Produção solar anual estimada</div>
+            <h3 style="font-size:1.15rem; color:var(--navy); margin-bottom:1rem;">Resultados estimados</h3>
+            <div class="res-grid">
+              <div class="res-item">
+                <div class="val" id="res-mwh">11,0 MWh/ano</div>
+                <div class="lbl">Produção anual estimada</div>
               </div>
-              <div class="res-box">
-                <div class="num" id="out-co2">2,3 t CO₂ eq./ano</div>
-                <div class="lbl">Redução anual de emissões estimada</div>
+              <div class="res-item">
+                <div class="val" id="res-co2">2,3 t CO₂ eq./ano</div>
+                <div class="lbl">Redução anual de emissões</div>
               </div>
-              <div class="res-box">
-                <div class="num" id="out-per-member">647 kWh/ano</div>
-                <div class="lbl">Média anual por participante</div>
+              <div class="res-item">
+                <div class="val" id="res-share">647 kWh/ano</div>
+                <div class="lbl">Média por participante</div>
               </div>
-              <div class="res-box">
-                <div class="num" id="out-vuln-share">17,6%</div>
-                <div class="lbl">Peso de famílias vulneráveis</div>
+              <div class="res-item">
+                <div class="val" id="res-pct">17,6%</div>
+                <div class="lbl">Proporção de famílias apoiadas</div>
               </div>
             </div>
-            <div class="source-note">
-              <strong>Nota metodológica:</strong> Valores iniciais ancorados na ficha da CER Telheiras/Lumiar (7,15 kWp, 11 MWh/ano, 2,3 t CO₂ eq./ano, 17 participantes e 3 famílias vulneráveis apoiadas) e em referências nacionais de pobreza energética (ELPPE 2023–2050 e ONPE). Cálculos exploratórios para apoio académico.
+            <div class="note-box">
+              <strong>Nota metodológica:</strong> Simulação paramétrica calibrada pelos indicadores de referência da CER Telheiras/Lumiar (7,15 kWp, 11 MWh/ano, 2,3 t CO₂ eq./ano, 17 membros e 3 famílias vulneráveis apoiadas) e referências nacionais sobre pobreza energética.
             </div>
           </div>
         </div>
@@ -638,156 +632,185 @@
     <section id="videos">
       <div class="container">
         <div class="sec-head">
-          <div class="sec-kicker">Multimédia</div>
-          <h2>Vídeos Selecionados para Explorar</h2>
+          <div class="sec-eyebrow">Materiais em Vídeo</div>
+          <h2>Vídeos para compreender as Comunidades de Energia</h2>
         </div>
 
         <div class="grid-2">
-          <article class="video-card">
-            <img src="https://i.ytimg.com/vi/dRDbcvoIqyc/hqdefault.jpg" alt="Como criar uma Comunidade de Energia Renovável?" class="video-thumb" />
-            <div class="video-body">
+          <article class="vid-card">
+            <img src="https://i.ytimg.com/vi/dRDbcvoIqyc/hqdefault.jpg" alt="Como criar uma Comunidade de Energia Renovável?" />
+            <div class="vid-body">
               <div>
-                <h3 style="font-size:1.1rem; margin-bottom:0.35rem;">Como criar uma Comunidade de Energia Renovável?</h3>
-                <p style="font-size:0.88rem; color:var(--muted);">Partilha entre vizinhos, poupanças na fatura elétrica e registo na DGEG.</p>
+                <h3 style="font-size:1.05rem; color:var(--navy); margin-bottom:0.3rem;">Como criar uma Comunidade de Energia Renovável?</h3>
+                <p style="font-size:0.88rem; color:var(--muted);">Explicação prática sobre partilha de energia entre vizinhos e registo do projeto.</p>
               </div>
-              <a href="https://www.youtube.com/watch?v=dRDbcvoIqyc" target="_blank" rel="noopener noreferrer" class="video-link">▶ Abrir no YouTube</a>
+              <a href="https://www.youtube.com/watch?v=dRDbcvoIqyc" target="_blank" rel="noopener noreferrer" class="vid-link">Assistir no YouTube →</a>
             </div>
           </article>
 
-          <article class="video-card">
-            <img src="https://i.ytimg.com/vi/E1X7zNd09oQ/hqdefault.jpg" alt="Comunidades de energia - O passo para a democratização energética." class="video-thumb" />
-            <div class="video-body">
+          <article class="vid-card">
+            <img src="https://i.ytimg.com/vi/E1X7zNd09oQ/hqdefault.jpg" alt="Comunidades de energia - O passo para a democratização energética." />
+            <div class="vid-body">
               <div>
-                <h3 style="font-size:1.1rem; margin-bottom:0.35rem;">Comunidades de energia — O passo para a democratização energética</h3>
-                <p style="font-size:0.88rem; color:var(--muted);">Experiência de Telheiras, participação local e apoio às populações mais vulneráveis.</p>
+                <h3 style="font-size:1.05rem; color:var(--navy); margin-bottom:0.3rem;">Comunidades de energia — O passo para a democratização energética</h3>
+                <p style="font-size:0.88rem; color:var(--muted);">A ligação entre transição energética, coesão comunitária e apoio a grupos vulneráveis.</p>
               </div>
-              <a href="https://www.youtube.com/watch?v=E1X7zNd09oQ&t=10s" target="_blank" rel="noopener noreferrer" class="video-link">▶ Abrir no YouTube</a>
+              <a href="https://www.youtube.com/watch?v=E1X7zNd09oQ&t=10s" target="_blank" rel="noopener noreferrer" class="vid-link">Assistir no YouTube →</a>
             </div>
           </article>
 
-          <article class="video-card">
-            <img src="https://i.ytimg.com/vi/wv9WnbI1wIw/hqdefault.jpg" alt="Minuto Energia - Comunidades de Energia Renovável" class="video-thumb" />
-            <div class="video-body">
+          <article class="vid-card">
+            <img src="https://i.ytimg.com/vi/wv9WnbI1wIw/hqdefault.jpg" alt="Minuto Energia - Comunidades de Energia Renovável" />
+            <div class="vid-body">
               <div>
-                <h3 style="font-size:1.1rem; margin-bottom:0.35rem;">Minuto Energia — Comunidades de Energia Renovável</h3>
-                <p style="font-size:0.88rem; color:var(--muted);">Impacto nos bairros, redução de custos e inclusão de famílias em pobreza energética.</p>
+                <h3 style="font-size:1.05rem; color:var(--navy); margin-bottom:0.3rem;">Minuto Energia — Comunidades de Energia Renovável</h3>
+                <p style="font-size:0.88rem; color:var(--muted);">Benefícios nos bairros, redução da fatura elétrica e inclusão social.</p>
               </div>
-              <a href="https://www.youtube.com/watch?v=wv9WnbI1wIw" target="_blank" rel="noopener noreferrer" class="video-link">▶ Abrir no YouTube</a>
+              <a href="https://www.youtube.com/watch?v=wv9WnbI1wIw" target="_blank" rel="noopener noreferrer" class="vid-link">Assistir no YouTube →</a>
             </div>
           </article>
 
-          <article class="video-card">
-            <img src="https://i.ytimg.com/vi/sjSad7xZr_w/hqdefault.jpg" alt="O que é uma Comunidade de Energia Renovável?" class="video-thumb" />
-            <div class="video-body">
+          <article class="vid-card">
+            <img src="https://i.ytimg.com/vi/sjSad7xZr_w/hqdefault.jpg" alt="O que é uma Comunidade de Energia Renovável?" />
+            <div class="vid-body">
               <div>
-                <h3 style="font-size:1.1rem; margin-bottom:0.35rem;">O que é uma Comunidade de Energia Renovável?</h3>
-                <p style="font-size:0.88rem; color:var(--muted);">Produção local e partilha de energia entre edifícios, casas e negócios vizinhos.</p>
+                <h3 style="font-size:1.05rem; color:var(--navy); margin-bottom:0.3rem;">O que é uma Comunidade de Energia Renovável?</h3>
+                <p style="font-size:0.88rem; color:var(--muted);">Como funciona a geração local e a partilha entre edifícios e consumidores próximos.</p>
               </div>
-              <a href="https://www.youtube.com/watch?v=sjSad7xZr_w" target="_blank" rel="noopener noreferrer" class="video-link">▶ Abrir no YouTube</a>
+              <a href="https://www.youtube.com/watch?v=sjSad7xZr_w" target="_blank" rel="noopener noreferrer" class="vid-link">Assistir no YouTube →</a>
             </div>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="uc-extras">
-      <div class="container">
-        <div class="sec-head">
-          <div class="sec-kicker">Materiais da UC</div>
-          <h2>Ideias da Unidade Curricular que Enriquecem o Debate</h2>
-        </div>
-
-        <div class="grid-3">
-          <div class="card">
-            <h3 style="font-size:1.15rem; margin-bottom:0.45rem;">🏛️ Escala Local &amp; Políticas Públicas</h3>
-            <p style="font-size:0.92rem; color:var(--muted);">
-              Articular diretrizes nacionais/europeias (ELPPE 2023–2050, Decreto-Lei n.º 15/2022) com juntas de freguesia, municípios, cooperativas e espaços locais de atendimento.
-            </p>
-          </div>
-          <div class="card">
-            <h3 style="font-size:1.15rem; margin-bottom:0.45rem;">🌿 Justiça Social &amp; Bens Comuns</h3>
-            <p style="font-size:0.92rem; color:var(--muted);">
-              A transição justa exige enfrentar desigualdades nas habitações, barreiras legais/financeiras e governança comunitária transparente inspirada na gestão de bens comuns.
-            </p>
-          </div>
-          <div class="card">
-            <h3 style="font-size:1.15rem; margin-bottom:0.45rem;">🧭 Cidadania Global &amp; Quotidiano</h3>
-            <p style="font-size:0.92rem; color:var(--muted);">
-              Ligar o trabalho em grupo (CBL) às práticas quotidianas, à literacia e à participação cidadã ativa para construir comunidades mais justas e sustentáveis.
-            </p>
-          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container">
-      <strong>Protótipo Académico · Transição para uma Cidadania Global Sustentável</strong>
-      <p style="margin-top:0.35rem;">
-        Baseado no caso CER Telheiras/Lumiar (ODSlocal ID 1566), indicadores de pobreza energética e conteúdos da UC.
-      </p>
+    <div class="container footer-grid">
+      <div>
+        <strong style="font-family:'Montserrat',sans-serif; font-size:1rem; color:#fff;">
+          Transição para uma Cidadania Global Sustentável - Atividade de Avaliação 2
+        </strong>
+        <p style="font-size:0.85rem; color:rgba(255,255,255,0.72); margin-top:0.4rem;">
+          Plataforma de apoio académico sobre transição energética justa, ODS e comunidades de energia.
+        </p>
+      </div>
+      <div>
+        <strong style="font-family:'Montserrat',sans-serif; font-size:0.95rem; color:#fff;">Equipa:</strong>
+        <ul class="team-list">
+          <li>Ana Barros</li>
+          <li>Nelson Sá</li>
+          <li>Renata Brasil</li>
+          <li>Vanessa Coelho</li>
+          <li>Victor Raposo</li>
+        </ul>
+      </div>
     </div>
   </footer>
 
   <script>
-    const psData = {
+    const slides = [
+      {
+        img: "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1200&q=80",
+        badge: "1 / 4 · Telhados de edifícios e partilha local",
+        title: "Telhados de edifícios e autoconsumo coletivo",
+        desc: "Aproveitar coberturas de prédios, escolas e espaços comunitários permite gerar eletricidade limpa na cidade sem ocupar novos solos e ajuda moradores sem telhado próprio a reduzir custos energéticos."
+      },
+      {
+        img: "https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1200&q=80",
+        badge: "2 / 4 · Territórios remotos e autonomia energética",
+        title: "Soluções renováveis em locais remotos e isolados",
+        desc: "Em regiões afastadas das grandes redes ou com acesso difícil a infraestruturas, sistemas locais de energia renovável reduzem custos de transporte de combustível e aumentam a autonomia das comunidades."
+      },
+      {
+        img: "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1200&q=80",
+        badge: "3 / 4 · Comunidades indígenas e respeito territorial",
+        title: "Energia para comunidades indígenas com justiça e escuta",
+        desc: "Levar energia limpa a comunidades indígenas e tradicionais exige respeito pelos territórios, consulta prévia e modelos adequados às suas formas de vida e organização coletiva."
+      },
+      {
+        img: "https://images.unsplash.com/photo-1497435334741-73c23ba9a8b9?auto=format&fit=crop&w=1200&q=80",
+        badge: "4 / 4 · Cidadania energética e moradias",
+        title: "Moradias mais justas e cidadania participativa",
+        desc: "A transição energética ganha força quando os cidadãos participam nas decisões, combatem a pobreza energética nas habitações e constroem bairros mais solidários."
+      }
+    ];
+
+    let slideIdx = 0;
+    let slidePlaying = true;
+    const slideImg = document.getElementById("slide-img");
+    const slideBadge = document.getElementById("slide-badge");
+    const slideTitle = document.getElementById("slide-title");
+    const slideDesc = document.getElementById("slide-desc");
+    const dotBtns = document.querySelectorAll(".dot-btn");
+    const toggleSlideBtn = document.getElementById("toggle-slide-btn");
+
+    function renderSlide(i) {
+      slideIdx = (i + slides.length) % slides.length;
+      const s = slides[slideIdx];
+      slideImg.src = s.img;
+      slideImg.alt = s.title;
+      slideBadge.textContent = s.badge;
+      slideTitle.textContent = s.title;
+      slideDesc.textContent = s.desc;
+      dotBtns.forEach((d, idx) => d.classList.toggle("active", idx === slideIdx));
+    }
+
+    dotBtns.forEach((d) => d.addEventListener("click", () => renderSlide(Number(d.dataset.slide))));
+    setInterval(() => { if (slidePlaying) renderSlide(slideIdx + 1); }, 2000);
+
+    toggleSlideBtn.addEventListener("click", () => {
+      slidePlaying = !slidePlaying;
+      toggleSlideBtn.textContent = slidePlaying ? "⏸ Pausar (2s)" : "▶ Retomar (2s)";
+    });
+
+    const pInfo = {
       pessoas: {
-        kicker: "Pilar Pessoas", color: "#e11d48",
-        title: "Conforto térmico e justiça dentro de casa",
-        body: "Colocar as pessoas no centro significa apoiar famílias com dificuldades para aquecer ou arrefecer a casa e reduzir custos energéticos. Modelos comunitários permitem incluir agregados vulneráveis sem exigir investimento inicial.",
-        ods: ["ODS 1 · Erradicar a Pobreza", "ODS 3 · Saúde e Bem-Estar", "ODS 4 · Educação / Literacia", "ODS 5 · Igualdade"],
-        local: "Apoio a famílias em pobreza energética (como as 3 famílias apoiadas gratuitamente na CER Telheiras), combate a barreiras de liquidez e programas diretos como o Vale Eficiência."
+        label: "Eixo · Pessoas",
+        heading: "Conforto nas habitações e combate à pobreza energética",
+        text: "Muitos lares enfrentam dificuldades para manter uma temperatura confortável ou pagar faturas elevadas. Modelos comunitários e apoios diretos ajudam a proteger agregados vulneráveis sem exigir investimento inicial elevado.",
+        focus: "Inclusão de famílias em situação de pobreza energética, literacia energética e acesso a soluções que não dependam apenas de capital próprio."
       },
       planeta: {
-        kicker: "Pilar Planeta", color: "#0d9488",
-        title: "Limites ecológicos e uso inteligente do espaço",
-        body: "A transição energética justa respeita os limites do planeta quando reduz emissões de gases com efeito de estufa e evita ocupar solos naturais, agrícolas ou florestais de forma desordenada, aproveitando coberturas já existentes.",
-        ods: ["ODS 6 · Água / Recursos", "ODS 13 · Ação Climática", "ODS 14 · Vida Marinha", "ODS 15 · Vida Terrestre"],
-        local: "Instalação solar em telhados urbanos/comunitários já construídos (ex.: 7,15 kWp e 2,3 t CO2 eq./ano evitadas no piloto de Telheiras) e ligação com a eficiência das moradias."
+        label: "Eixo · Planeta",
+        heading: "Redução de emissões e proteção do território",
+        text: "A transição sustentável alia a redução de emissões à preservação dos ecossistemas, priorizando telhados e infraestruturas já existentes para evitar a degradação de solos e áreas naturais.",
+        focus: "Uso eficiente do espaço urbano e rural, respeito pelos limites ecológicos e integração com a adaptação climática."
       },
       prosperidade: {
-        kicker: "Pilar Prosperidade", color: "#d97706",
-        title: "Economia partilhada e redução de custos nas famílias",
-        body: "Prosperidade na transição justa não é apenas crescimento abstrato: é aliviar o peso da fatura energética nos orçamentos familiares e reter valor na comunidade local, sem deixar de fora quem vive em arrendamento ou prédios partilhados.",
-        ods: ["ODS 7 · Energia Limpa e Acessível", "ODS 8 · Trabalho Digno", "ODS 9 · Inovação e Infraestruturas", "ODS 10 · Reduzir Desigualdades", "ODS 11 · Cidades Sustentáveis", "ODS 12 · Consumo Responsável"],
-        local: "Partilha de energia local, quotas acessíveis e redução de barreiras económicas e de 'split incentives' (senhorio-inquilino e condomínios)."
+        label: "Eixo · Prosperidade",
+        heading: "Economia local, custos acessíveis e equidade",
+        text: "Gerar prosperidade na transição energética significa aliviar os custos nas famílias, valorizar o trabalho e a inovação local e evitar que os benefícios fiquem concentrados.",
+        focus: "Poupança partilhada nas faturas de energia, oportunidades locais e superação de barreiras como arrendamento ou falta de liquidez."
       },
       paz: {
-        kicker: "Pilar Paz & Instituições", color: "#0284c7",
-        title: "Regras transparentes, justiça e instituições próximas",
-        body: "Instituições eficazes, procedimentos simples e governação transparente reduzem a exclusão burocrática e digital e fortalecem a confiança pública — dimensões essenciais da justiça energética e da cidadania participativa.",
-        ods: ["ODS 16 · Paz, Justiça e Instituições Eficazes"],
-        local: "Simplificação de procedimentos, apoio presencial em balcões locais (como os Espaços Energia) e governação democrática nas comunidades."
+        label: "Eixo · Paz & Instituições",
+        heading: "Regras claras, transparência e instituições próximas",
+        text: "Instituições acessíveis e procedimentos transparentes reduzem entraves burocráticos e fortalecem a confiança das comunidades nas decisões públicas e coletivas.",
+        focus: "Simplicidade no acesso a apoios e registo comunitário, atendimento de proximidade e governação participativa."
       },
       parcerias: {
-        kicker: "Pilar Parcerias", color: "#7c3aed",
-        title: "Alianças entre moradores, juntas, municípios e cooperativas",
-        body: "Projetos locais ganham escala e resiliência quando unem forças: associações de moradores, juntas de freguesia, câmaras municipais, agências de energia, cooperativas e centros de investigação.",
-        ods: ["ODS 17 · Parcerias para os Objetivos"],
-        local: "Articulação entre Parceria Local de Telheiras, Junta de Freguesia do Lumiar, apoio técnico (Coopérnico / CENSE NOVA-FCT) e políticas municipais/nacionais."
+        label: "Eixo · Parcerias",
+        heading: "Cooperação entre moradores, municípios e organizações",
+        text: "Iniciativas comunitárias ganham alcance quando unem cidadãos, associações, juntas de freguesia, municípios, cooperativas e centros de conhecimento.",
+        focus: "Alianças locais que conectam políticas públicas, apoio técnico e participação cívica no território."
       }
     };
 
-    const tabs = document.querySelectorAll(".p-tab");
-    tabs.forEach((tab) => {
+    const pTabs = document.querySelectorAll(".p-tab");
+    pTabs.forEach((tab) => {
       tab.addEventListener("click", () => {
-        tabs.forEach((t) => { t.classList.remove("active"); t.style.background = "#fff"; t.style.color = "#16232e"; });
+        pTabs.forEach((t) => t.classList.remove("active"));
         tab.classList.add("active");
-        const color = tab.dataset.color;
-        tab.style.background = color;
-        tab.style.color = "#fff";
-        const item = psData[tab.dataset.p];
-        document.getElementById("p-kicker").textContent = item.kicker;
-        document.getElementById("p-kicker").style.color = item.color;
-        document.getElementById("p-title").textContent = item.title;
-        document.getElementById("p-body").textContent = item.body;
-        document.getElementById("p-local").textContent = item.local;
-        document.getElementById("p-ods").innerHTML = item.ods.map((o) => `<span class="ods-chip">${o}</span>`).join("");
+        const item = pInfo[tab.dataset.p];
+        document.getElementById("p-label").textContent = item.label;
+        document.getElementById("p-heading").textContent = item.heading;
+        document.getElementById("p-text").textContent = item.text;
+        document.getElementById("p-focus").textContent = item.focus;
       });
     });
 
-    const sdgScores = [
+    const sdgs = [
       { n: 1, name: "Erradicar a pobreza", score: 2, color: "#E5243B" },
       { n: 2, name: "Erradicar a fome", score: 0, color: "#DDA63A" },
       { n: 3, name: "Saúde de qualidade", score: 1, color: "#4C9F38" },
@@ -807,145 +830,158 @@
       { n: 17, name: "Parcerias para os objetivos", score: 0, color: "#19486A" }
     ];
 
-    const svg = document.getElementById("polar-svg");
-    const polarInfo = document.getElementById("polar-info");
-    const stepDeg = 360 / 17;
-    const innerR = 26, maxBarR = 114, ringOuterR = 148, labelR = 158;
+    const polarSvg = document.getElementById("polar-chart");
+    const polarReadout = document.getElementById("polar-readout");
+    const stepAngle = 360 / 17;
+    const rCenter = 25, rMax = 114, rOuter = 146, rLabel = 158;
 
-    function polarToXY(r, degFromTop) {
-      const rad = ((degFromTop - 90) * Math.PI) / 180;
-      return { x: r * Math.cos(rad), y: r * Math.sin(rad) };
+    function toXY(radius, deg) {
+      const rad = ((deg - 90) * Math.PI) / 180;
+      return { x: radius * Math.cos(rad), y: radius * Math.sin(rad) };
     }
 
-    function sectorPath(rIn, rOut, startDeg, endDeg) {
-      const p1 = polarToXY(rOut, startDeg), p2 = polarToXY(rOut, endDeg);
-      const p3 = polarToXY(rIn, endDeg), p4 = polarToXY(rIn, startDeg);
-      const largeArc = endDeg - startDeg > 180 ? 1 : 0;
-      return `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} A ${rOut} ${rOut} 0 ${largeArc} 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)} L ${p3.x.toFixed(2)} ${p3.y.toFixed(2)} A ${rIn} ${rIn} 0 ${largeArc} 0 ${p4.x.toFixed(2)} ${p4.y.toFixed(2)} Z`;
+    function arcSector(rIn, rOut, degA, degB) {
+      const a = toXY(rOut, degA), b = toXY(rOut, degB);
+      const c = toXY(rIn, degB), d = toXY(rIn, degA);
+      const large = degB - degA > 180 ? 1 : 0;
+      return `M ${a.x.toFixed(2)} ${a.y.toFixed(2)} A ${rOut} ${rOut} 0 ${large} 1 ${b.x.toFixed(2)} ${b.y.toFixed(2)} L ${c.x.toFixed(2)} ${c.y.toFixed(2)} A ${rIn} ${rIn} 0 ${large} 0 ${d.x.toFixed(2)} ${d.y.toFixed(2)} Z`;
     }
 
-    [1, 2, 3, 4, 5].forEach((lvl) => {
-      const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-      c.setAttribute("cx", 0); c.setAttribute("cy", 0);
-      c.setAttribute("r", innerR + ((maxBarR - innerR) * lvl) / 5);
-      c.setAttribute("fill", "none"); c.setAttribute("stroke", "#e2e8f0"); c.setAttribute("stroke-width", "1");
-      svg.appendChild(c);
+    [1, 2, 3, 4, 5].forEach((level) => {
+      const ring = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      ring.setAttribute("cx", 0); ring.setAttribute("cy", 0);
+      ring.setAttribute("r", rCenter + ((rMax - rCenter) * level) / 5);
+      ring.setAttribute("fill", "none"); ring.setAttribute("stroke", "#d8e2eb"); ring.setAttribute("stroke-width", "1");
+      polarSvg.appendChild(ring);
     });
 
-    sdgScores.forEach((item, idx) => {
-      const sDeg = idx * stepDeg + 1.2, eDeg = (idx + 1) * stepDeg - 1.2, midDeg = idx * stepDeg + stepDeg / 2;
-      const ringSeg = document.createElementNS("http://www.w3.org/2000/svg", "path");
-      ringSeg.setAttribute("d", sectorPath(ringOuterR - 7, ringOuterR, sDeg, eDeg));
-      ringSeg.setAttribute("fill", item.color);
-      svg.appendChild(ringSeg);
+    sdgs.forEach((s, idx) => {
+      const startA = idx * stepAngle + 1.1;
+      const endA = (idx + 1) * stepAngle - 1.1;
+      const midA = idx * stepAngle + stepAngle / 2;
+      const odsUrl = `https://odslocal.pt/ods/${s.n}`;
 
-      const barR = innerR + ((maxBarR - innerR) * item.score) / 5;
-      const barSeg = document.createElementNS("http://www.w3.org/2000/svg", "path");
-      barSeg.setAttribute("d", sectorPath(innerR, Math.max(innerR, barR), sDeg, eDeg));
-      barSeg.setAttribute("fill", item.color);
-      barSeg.setAttribute("opacity", item.score > 0 ? "0.9" : "0.12");
-      barSeg.style.cursor = "pointer";
-      const showInfo = () => { polarInfo.textContent = `ODS ${item.n} (${item.name}): pontuação ${item.score}/5 na ficha da CER Telheiras/Lumiar.`; };
-      barSeg.addEventListener("mouseenter", showInfo);
-      barSeg.addEventListener("click", showInfo);
-      svg.appendChild(barSeg);
+      const outerArc = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      outerArc.setAttribute("d", arcSector(rOuter - 7, rOuter, startA, endA));
+      outerArc.setAttribute("fill", s.color);
+      outerArc.style.cursor = "pointer";
+      polarSvg.appendChild(outerArc);
 
-      const lblPos = polarToXY(labelR, midDeg);
-      const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
-      txt.setAttribute("x", lblPos.x.toFixed(1)); txt.setAttribute("y", (lblPos.y + 3.5).toFixed(1));
-      txt.setAttribute("text-anchor", "middle"); txt.setAttribute("font-size", "10"); txt.setAttribute("font-weight", "800");
-      txt.setAttribute("fill", item.color); txt.textContent = item.n;
-      svg.appendChild(txt);
+      const barRadius = rCenter + ((rMax - rCenter) * s.score) / 5;
+      const barArc = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      barArc.setAttribute("d", arcSector(rCenter, Math.max(rCenter, barRadius), startA, endA));
+      barArc.setAttribute("fill", s.color);
+      barArc.setAttribute("opacity", s.score > 0 ? "0.92" : "0.14");
+      barArc.style.cursor = "pointer";
+      barArc.style.transition = "opacity 0.15s ease";
+
+      const onHover = () => {
+        barArc.setAttribute("opacity", "1");
+        polarReadout.innerHTML = `ODS ${s.n} · ${s.name} — Nível <strong>${s.score}/5</strong> (clique para abrir no ODSlocal)`;
+      };
+      const onLeave = () => {
+        barArc.setAttribute("opacity", s.score > 0 ? "0.92" : "0.14");
+      };
+      const onOpen = () => {
+        window.open(odsUrl, "_blank", "noopener,noreferrer");
+      };
+
+      [outerArc, barArc].forEach((el) => {
+        el.addEventListener("mouseenter", onHover);
+        el.addEventListener("mouseleave", onLeave);
+        el.addEventListener("click", onOpen);
+      });
+      polarSvg.appendChild(barArc);
+
+      const pos = toXY(rLabel, midA);
+      const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      label.setAttribute("x", pos.x.toFixed(1));
+      label.setAttribute("y", (pos.y + 3.5).toFixed(1));
+      label.setAttribute("text-anchor", "middle");
+      label.setAttribute("font-size", "10");
+      label.setAttribute("font-weight", "800");
+      label.setAttribute("fill", s.color);
+      label.style.cursor = "pointer";
+      label.textContent = s.n;
+      label.addEventListener("mouseenter", onHover);
+      label.addEventListener("click", onOpen);
+      polarSvg.appendChild(label);
     });
 
-    const centerCircle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-    centerCircle.setAttribute("cx", 0); centerCircle.setAttribute("cy", 0); centerCircle.setAttribute("r", innerR);
-    centerCircle.setAttribute("fill", "#fff"); centerCircle.setAttribute("stroke", "#cbd5e1"); centerCircle.setAttribute("stroke-width", "1.5");
-    svg.appendChild(centerCircle);
+    const hub = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    hub.setAttribute("cx", 0); hub.setAttribute("cy", 0); hub.setAttribute("r", rCenter);
+    hub.setAttribute("fill", "#fff"); hub.setAttribute("stroke", "#94a3b8"); hub.setAttribute("stroke-width", "1.5");
+    polarSvg.appendChild(hub);
 
-    const centerText = document.createElementNS("http://www.w3.org/2000/svg", "text");
-    centerText.setAttribute("x", 0); centerText.setAttribute("y", 4); centerText.setAttribute("text-anchor", "middle");
-    centerText.setAttribute("font-size", "10"); centerText.setAttribute("font-weight", "800"); centerText.setAttribute("fill", "#0f766e");
-    centerText.textContent = "ODS";
-    svg.appendChild(centerText);
+    const hubTxt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    hubTxt.setAttribute("x", 0); hubTxt.setAttribute("y", 4);
+    hubTxt.setAttribute("text-anchor", "middle"); hubTxt.setAttribute("font-size", "9.5");
+    hubTxt.setAttribute("font-weight", "800"); hubTxt.setAttribute("fill", "#0b2545");
+    hubTxt.textContent = "17 ODS";
+    polarSvg.appendChild(hubTxt);
 
-    const steps = [
+    const cerSteps = [
       {
-        title: "1. Reunir a comunidade e identificar telhados ou pontos de consumo",
-        desc: "Moradores, associações, escolas, juntas de freguesia ou negócios próximos unem-se para produzir e partilhar energia. Em vez de depender de cada família instalar painéis sozinha, aproveitam-se coberturas adequadas e diferentes perfis de consumo ao longo do dia.",
-        justice: "⚖️ Justiça na prática: abrir participação mesmo a quem não tem capital inicial nem moradia própria."
+        heading: "1. Reunir participantes e identificar coberturas adequadas",
+        body: "Vizinhos, juntas de freguesia, associações locais, pequenas empresas ou instituições reúnem-se para instalar painéis em telhados disponíveis e partilhar a energia gerada, permitindo que famílias sem telhado ou sem capital inicial também participem."
       },
       {
-        title: "2. Definir regras de governação e partilha justa",
-        desc: "A comunidade define como se organiza, como vota e como reparte a energia produzida. Num modelo de transição justa, parte da energia ou da participação pode apoiar famílias em situação de pobreza energética, em articulação com entidades locais.",
-        justice: "⚖️ Justiça na prática: incluir moradores em casas arrendadas ou sem capacidade de investimento inicial."
+        heading: "2. Definir regras justas de partilha e inclusão",
+        body: "O grupo estabelece como funciona a adesão, a tomada de decisão e a divisão da energia ou dos benefícios económicos, podendo reservar quotas ou apoios para famílias em situação de pobreza energética."
       },
       {
-        title: "3. Registo e apoio local",
-        desc: "Em Portugal, o enquadramento de autoconsumo e Comunidades de Energia Renovável (Decreto-Lei n.º 15/2022, com acompanhamento da DGEG e ERSE) permite a partilha local de energia, exigindo registo e coordenação técnica e administrativa.",
-        justice: "⚖️ Justiça na prática: reduzir barreiras burocráticas e apoiar quem tem menor literacia digital ou técnica."
+        heading: "3. Registar e licenciar junto das entidades competentes",
+        body: "Em Portugal, a constituição de uma Comunidade de Energia Renovável segue os requisitos legais do autoconsumo coletivo e das CER, com registo e enquadramento técnico e regulatório."
       },
       {
-        title: "4. Acompanhar resultados e ampliar com parcerias",
-        desc: "Após o arranque, acompanha-se a produção, a partilha e o impacto social, reforçando alianças com municípios, cooperativas, escolas e agências locais para alargar o modelo a mais edifícios e famílias.",
-        justice: "⚖️ Justiça na prática: garantir que os benefícios não ficam fechados num grupo restrito e reforçam a coesão do bairro."
+        heading: "4. Partilhar, acompanhar resultados e alargar a rede",
+        body: "Com o sistema em funcionamento, a energia produzida é distribuída entre os membros, os resultados são acompanhados e o modelo pode inspirar novos telhados, bairros ou comunidades remotas."
       }
     ];
 
-    document.querySelectorAll(".step-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".step-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const s = steps[Number(btn.dataset.step)];
-        document.getElementById("step-title").textContent = s.title;
-        document.getElementById("step-desc").textContent = s.desc;
-        document.getElementById("step-justice").textContent = s.justice;
+    const stepCards = document.querySelectorAll(".step-card");
+    stepCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        stepCards.forEach((c) => c.classList.remove("active"));
+        card.classList.add("active");
+        const st = cerSteps[Number(card.dataset.step)];
+        document.getElementById("step-heading").textContent = st.heading;
+        document.getElementById("step-body").textContent = st.body;
       });
     });
 
-    const powerSlider = document.getElementById("power-slider");
-    const membersSlider = document.getElementById("members-slider");
-    const vulnSlider = document.getElementById("vuln-slider");
+    const powerRange = document.getElementById("power-range");
+    const membersRange = document.getElementById("members-range");
+    const vulnRange = document.getElementById("vuln-range");
 
-    function updateSim() {
-      const p = parseFloat(powerSlider.value);
-      const m = parseInt(membersSlider.value, 10);
-      let v = parseInt(vulnSlider.value, 10);
-      if (v > m) { v = m; vulnSlider.value = String(m); }
+    function recalc() {
+      const kw = parseFloat(powerRange.value);
+      const mem = parseInt(membersRange.value, 10);
+      let vul = parseInt(vulnRange.value, 10);
+      if (vul > mem) { vul = mem; vulnRange.value = String(mem); }
 
-      const mwh = p * (11 / 7.15);
+      const mwh = kw * (11 / 7.15);
       const co2 = mwh * (2.3 / 11);
-      const perMemberKwh = Math.round((mwh * 1000) / m);
-      const vulnPct = ((v / m) * 100).toFixed(1).replace(".", ",");
+      const kwhMember = Math.round((mwh * 1000) / mem);
+      const pctVul = ((vul / mem) * 100).toFixed(1).replace(".", ",");
 
-      document.getElementById("power-val").textContent = `${p.toFixed(2).replace(".", ",")} kWp`;
-      document.getElementById("members-val").textContent = `${m} membros`;
-      document.getElementById("vuln-val").textContent = `${v} ${v === 1 ? "família" : "famílias"}`;
+      document.getElementById("power-out").textContent = `${kw.toFixed(2).replace(".", ",")} kWp`;
+      document.getElementById("members-out").textContent = `${mem} membros`;
+      document.getElementById("vuln-out").textContent = `${vul} ${vul === 1 ? "família" : "famílias"}`;
 
-      document.getElementById("out-mwh").textContent = `${mwh.toFixed(1).replace(".", ",")} MWh/ano`;
-      document.getElementById("out-co2").textContent = `${co2.toFixed(1).replace(".", ",")} t CO₂ eq./ano`;
-      document.getElementById("out-per-member").textContent = `${perMemberKwh.toLocaleString("pt-PT")} kWh/ano`;
-      document.getElementById("out-vuln-share").textContent = `${vulnPct}%`;
+      document.getElementById("res-mwh").textContent = `${mwh.toFixed(1).replace(".", ",")} MWh/ano`;
+      document.getElementById("res-co2").textContent = `${co2.toFixed(1).replace(".", ",")} t CO₂ eq./ano`;
+      document.getElementById("res-share").textContent = `${kwhMember.toLocaleString("pt-PT")} kWh/ano`;
+      document.getElementById("res-pct").textContent = `${pctVul}%`;
     }
 
-    powerSlider.addEventListener("input", updateSim);
-    membersSlider.addEventListener("input", updateSim);
-    vulnSlider.addEventListener("input", updateSim);
-    document.getElementById("reset-sim").addEventListener("click", () => {
-      powerSlider.value = "7.15"; membersSlider.value = "17"; vulnSlider.value = "3"; updateSim();
+    powerRange.addEventListener("input", recalc);
+    membersRange.addEventListener("input", recalc);
+    vulnRange.addEventListener("input", recalc);
+    document.getElementById("reset-sim-btn").addEventListener("click", () => {
+      powerRange.value = "7.15"; membersRange.value = "17"; vulnRange.value = "3"; recalc();
     });
-    updateSim();
-
-    const curiosities = [
-      "Nas moradias, os desafios incluem custos energéticos, isolamento e barreiras como o arrendamento ou condomínios — por isso a partilha comunitária ajuda quem não consegue investir sozinho.",
-      "Na ficha da CER Telheiras/Lumiar no ODSlocal, o projeto reúne 17 participantes e apoia 3 famílias em pobreza energética com energia renovável gratuita, com expansão prevista para mais 60 membros.",
-      "A transição energética justa não depende apenas de tecnologia: envolve políticas públicas, apoio de proximidade (como Espaços Energia), regras justas de partilha e participação ativa dos cidadãos."
-    ];
-    let cIdx = 0;
-    document.getElementById("next-curiosity-btn").addEventListener("click", () => {
-      cIdx = (cIdx + 1) % curiosities.length;
-      document.getElementById("curiosity-text").textContent = curiosities[cIdx];
-    });
+    recalc();
   </script>
 </body>
 </html>
