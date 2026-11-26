@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transição Energética Justa | Modelo de CER Inclusiva</title>
+    <!-- Carregamento do Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fontes Inter e Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: '#143d2b',
+                        sage: '#2e6f52',
+                        solar: '#e5a93c',
+                        cream: '#f8f9f6',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8f9f6;
+            color: #1f2937;
+        }
+        /* Estilização personalizada para os sliders do simulador */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #e5a93c;
+            border: 3px solid #143d2b;
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            transition: transform 0.15s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #d1dbd6;
+            border-radius: 999px;
+        }
+        input[type=range]:focus {
+            outline: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-solar selection:text-forest">
+
+    <!-- Cabeçalho Fixo -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Logótipo / Título Curto -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-forest flex items-center justify-center text-solar shadow-sm group-hover:bg-sage transition-colors">
+                        <i data-lucide="sun" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-forest text-sm sm:text-base block leading-tight">CER Inclusiva</span>
+                        <span class="text-xs text-gray-500 hidden sm:block">Mestrado em Cidadania Ambiental e Participação</span>
+                    </div>
+                </a>
+
+                <!-- Navegação Desktop -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-gray-700">
+                    <a href="#desafio" class="hover:text-forest transition-colors py-2">O Desafio</a>
+                    <a href="#modelo" class="hover:text-forest transition-colors py-2">Modelo CER Inclusiva</a>
+                    <a href="#caso-estudo" class="hover:text-forest transition-colors py-2">Caso de Estudo: Telheiras</a>
+                    <a href="#simulador" class="hover:text-forest transition-colors py-2">Simulador de Impacto</a>
+                    <a href="#fundamentacao" class="hover:text-forest transition-colors py-2">Fundamentação & ODS</a>
+                </nav>
+
+                <!-- Botão Menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Abrir menu de navegação" class="lg:hidden p-2.5 rounded-xl text-forest hover:bg-gray-100 transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Expansível -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-gray-200 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#desafio" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-gray-700 hover:bg-cream hover:text-forest">O Desafio</a>
+            <a href="#modelo" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-gray-700 hover:bg-cream hover:text-forest">Modelo CER Inclusiva</a>
+            <a href="#caso-estudo" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-gray-700 hover:bg-cream hover:text-forest">Caso de Estudo: Telheiras</a>
+            <a href="#simulador" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-gray-700 hover:bg-cream hover:text-forest">Simulador de Impacto Comunitário</a>
+            <a href="#fundamentacao" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-gray-700 hover:bg-cream hover:text-forest">Fundamentação & ODS</a>
+        </div>
+    </header>
+
+    <!-- Banner Hero -->
+    <section id="inicio" class="pt-28 pb-16 md:pt-36 md:pb-24 bg-forest text-white relative overflow-hidden">
+        <!-- Elemento decorativo subtil -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-sage/30 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-72 h-72 bg-solar/10 rounded-full blur-3xl translate-y-1/2 -translate-x-1/4 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-solar text-xs font-semibold tracking-wide uppercase mb-6">
+                    <span>UC: Transição para uma Cidadania Global Sustentável</span>
+                </div>
+                <h1 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight leading-tight mb-6">
+                    Transição Energética Justa: Da Pobreza Energética à Cidadania Comunitária
+                </h1>
+                <p class="text-base sm:text-lg md:text-xl text-gray-200 leading-relaxed mb-8 font-normal">
+                    Proposta de modelo conceptual para a transição do consumidor passivo ao prosumidor solidário num contexto municipal português, integrando justiça distributiva, governação participativa e aproveitamento de coberturas públicas.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#modelo" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-solar text-forest font-semibold text-base hover:bg-amber-400 transition-colors shadow-md">
+                        <span>Explorar o Modelo</span>
+                        <i data-lucide="arrow-down-right" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#simulador" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 text-white border border-white/25 font-semibold text-base hover:bg-white/20 transition-colors">
+                        <i data-lucide="sliders" class="w-5 h-5 text-solar"></i>
+                        <span>Simular Partilha</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secção 1: O Problema & A Grande Ideia (ODS 7 e ODS 10) -->
+    <section id="desafio" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+            <span class="text-sage font-semibold text-sm uppercase tracking-wider">Secção 01 · Enquadramento</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-forest mt-2">O Problema &amp; A Grande Ideia</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Coluna Esquerda: O Paradoxo Energético -->
+            <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-200/80">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-forest/10 text-forest flex items-center justify-center">
+                        <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-forest">O Paradoxo Energético em Portugal</h3>
+                </div>
+                <p class="text-gray-700 leading-relaxed mb-4">
+                    Portugal apresenta uma elevada incorporação de fontes renováveis na geração elétrica nacional (sobretudo hídrica, eólica e solar centralizada). Contudo, esta transição tecnológica não se traduziu automaticamente em bem-estar térmico ou redução da fatura energética para os agregados mais vulneráveis.
+                </p>
+                <p class="text-gray-700 leading-relaxed mb-6">
+                    Persistem níveis severos de <strong>pobreza energética</strong>, agravados pelo baixo desempenho térmico do parque habitacional, pelo custo elevado da eletricidade face aos rendimentos disponíveis e por barreiras estruturais ao autoconsumo individual: muitas famílias vivem em edifícios multifamiliares arrendados, não dispõem de telhado próprio nem possuem capital inicial para investir em sistemas fotovoltaicos.
+                </p>
+
+                <!-- Badges ODS 7 e ODS 10 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-gray-100">
+                    <div class="flex items-start gap-3 p-3.5 rounded-xl bg-cream border border-gray-200/70">
+                        <span class="px-2.5 py-1 rounded-lg bg-solar text-forest font-bold text-xs shrink-0">ODS 7</span>
+                        <div>
+                            <h4 class="font-semibold text-sm text-forest">Energias Renováveis e Acessíveis</h4>
+                            <p class="text-xs text-gray-600 mt-0.5">Garantir o acesso universal a serviços energéticos fiáveis, sustentáveis e a preços comportáveis.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3 p-3.5 rounded-xl bg-cream border border-gray-200/70">
+                        <span class="px-2.5 py-1 rounded-lg bg-sage text-white font-bold text-xs shrink-0">ODS 10</span>
+                        <div>
+                            <h4 class="font-semibold text-sm text-forest">Reduzir as Desigualdades</h4>
+                            <p class="text-xs text-gray-600 mt-0.5">Mitigar assimetrias socioeconómicas no acesso aos benefícios da descarbonização.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coluna Direita: Pergunta Essencial e Enunciado do Desafio -->
+            <div class="lg:col-span-5 space-y-6">
+                <!-- Cartão Pergunta Essencial -->
+                <div class="bg-forest text-white rounded-2xl p-6 sm:p-8 shadow-md">
+                    <div class="inline-flex items-center gap-2 text-solar text-xs font-bold uppercase tracking-wider mb-3">
+                        <i data-lucide="help-circle" class="w-4 h-4"></i>
+                        <span>Pergunta Essencial</span>
+                    </div>
+                    <blockquote class="font-display font-bold text-xl sm:text-2xl leading-snug">
+                        “Como acelerar a transição para energias limpas garantindo equidade social e acesso justo para todos?”
+                    </blockquote>
+                </div>
+
+                <!-- Cartão Enunciado do Desafio -->
+                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border-l-4 border-solar border-t border-r border-b border-gray-200/80">
+                    <div class="inline-flex items-center gap-2 text-sage text-xs font-bold uppercase tracking-wider mb-2">
+                        <i data-lucide="compass" class="w-4 h-4"></i>
+                        <span>Enunciado do Desafio (Challenge-Based Learning)</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-forest mb-2">Desenhar uma CER Municipal Inclusiva</h3>
+                    <p class="text-sm text-gray-700 leading-relaxed">
+                        Conceber um modelo operacional de Comunidade de Energia Renovável que utilize coberturas de edifícios públicos municipais para produzir eletricidade local, integrando agregados em situação de pobreza energética sem exigir investimento inicial e assegurando uma governação democrática de proximidade.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secção 2: Pilares do Modelo Conceptual de CER Inclusiva -->
+    <section id="modelo" class="py-16 md:py-24 bg-white border-y border-gray-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="text-sage font-semibold text-sm uppercase tracking-wider">Secção 02 · Arquitetura Conceptual</span>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-forest mt-2">Pilares do Modelo de CER Inclusiva</h2>
+                <p class="text-gray-600 mt-3 text-base leading-relaxed">
+                    O modelo articula quatro dimensões interdependentes para superar a lógica puramente mercantil da produção energética, ancorando-se na gestão dos bens comuns de Elinor Ostrom e na perspetiva da Sustentabilidade Forte.
+                </p>
+            </div>
+
+            <!-- Grelha de 4 Pilares Interativos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                <!-- Pilar 1 -->
+                <div class="pilar-card group bg-cream rounded-2xl p-6 sm:p-8 border border-gray-200/80 hover:border-sage transition-all cursor-pointer" onclick="togglePilarDetail('pilar-1')">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-forest text-solar flex items-center justify-center shadow-sm">
+                            <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-forest/10 text-forest">Pilar 01</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-forest mb-2">Justiça Social e Quota Solidária</h3>
+                    <p class="text-gray-700 text-sm leading-relaxed mb-4">
+                        Combate direto à pobreza energética através da reserva obrigatória de uma percentagem da energia produzida (quota solidária) para famílias vulneráveis, sem exigência de capital inicial nem propriedade de cobertura.
+                    </p>
+                    <div id="pilar-1" class="pt-4 border-t border-gray-200/80 text-xs text-gray-600 space-y-1.5">
+                        <p><strong class="text-forest">Mecanismo operacional:</strong> Coeficientes de partilha dinâmicos ou fixos atribuídos em articulação com os serviços de ação social da freguesia/município.</p>
+                        <p><strong class="text-forest">Impacto:</strong> Redução imediata da fatura elétrica mensal e mitigação do desconforto térmico no inverno e verão.</p>
+                    </div>
+                </div>
+
+                <!-- Pilar 2 -->
+                <div class="pilar-card group bg-cream rounded-2xl p-6 sm:p-8 border border-gray-200/80 hover:border-sage transition-all cursor-pointer" onclick="togglePilarDetail('pilar-2')">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-forest text-solar flex items-center justify-center shadow-sm">
+                            <i data-lucide="users" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-forest/10 text-forest">Pilar 02</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-forest mb-2">Governação Democrática dos Bens Comuns</h3>
+                    <p class="text-gray-700 text-sm leading-relaxed mb-4">
+                        Inspirado nos princípios de <strong>Elinor Ostrom</strong> (1990) para a gestão de recursos comuns: fronteiras claramente definidas, regras adaptadas às condições locais, transparência na monitorização e decisão coletiva.
+                    </p>
+                    <div id="pilar-2" class="pt-4 border-t border-gray-200/80 text-xs text-gray-600 space-y-1.5">
+                        <p><strong class="text-forest">Mecanismo operacional:</strong> Assembleia de membros com regra “um membro, um voto”, independentemente do capital investido ou do consumo.</p>
+                        <p><strong class="text-forest">Cidadania ativa:</strong> Transparência dos fluxos energéticos e literacia energética comunitária.</p>
+                    </div>
+                </div>
+
+                <!-- Pilar 3 -->
+                <div class="pilar-card group bg-cream rounded-2xl p-6 sm:p-8 border border-gray-200/80 hover:border-sage transition-all cursor-pointer" onclick="togglePilarDetail('pilar-3')">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-forest text-solar flex items-center justify-center shadow-sm">
+                            <i data-lucide="building-2" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-forest/10 text-forest">Pilar 03</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-forest mb-2">Sustentabilidade Forte e Telhados Existentes</h3>
+                    <p class="text-gray-700 text-sm leading-relaxed mb-4">
+                        Alinhamento com a <strong>Sustentabilidade Forte</strong> (não substituibilidade do capital natural): priorização de coberturas de edifícios públicos já impermeabilizados (escolas, mercados, pavilhões) para evitar a artificialização de solos agrícolas ou florestais.
+                    </p>
+                    <div id="pilar-3" class="pt-4 border-t border-gray-200/80 text-xs text-gray-600 space-y-1.5">
+                        <p><strong class="text-forest">Mecanismo operacional:</strong> Cedência do direito de superfície das coberturas municipais à CER e consumo de proximidade (redução de perdas na rede).</p>
+                        <p><strong class="text-forest">Benefício ecológico:</strong> Preservação da biodiversidade e da capacidade de sequestro de carbono do solo.</p>
+                    </div>
+                </div>
+
+                <!-- Pilar 4 -->
+                <div class="pilar-card group bg-cream rounded-2xl p-6 sm:p-8 border border-gray-200/80 hover:border-sage transition-all cursor-pointer" onclick="togglePilarDetail('pilar-4')">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-forest text-solar flex items-center justify-center shadow-sm">
+                            <i data-lucide="scale" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-forest/10 text-forest">Pilar 04</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-forest mb-2">Enquadramento Legal e Parcerias Municipais</h3>
+                    <p class="text-gray-700 text-sm leading-relaxed mb-4">
+                        Operacionalização ao abrigo do <strong>Decreto-Lei n.º 15/2022</strong> e da Estratégia Nacional de Longo Prazo para o Combate à Pobreza Energética (<strong>ELPPE 2023–2050</strong>), articulando autarquias, cooperativas e associações locais.
+                    </p>
+                    <div id="pilar-4" class="pt-4 border-t border-gray-200/80 text-xs text-gray-600 space-y-1.5">
+                        <p><strong class="text-forest">Mecanismo operacional:</strong> Modelos híbridos de financiamento (fundos ambientais, receitas municipais e investimento cidadão) com suporte técnico especializado.</p>
+                        <p><strong class="text-forest">Escalabilidade:</strong> Contrato-tipo replicável por juntas de freguesia e câmaras municipais.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secção 3: Caso de Referência — CER Telheiras (Lisboa) -->
+    <section id="caso-estudo" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+            <span class="text-sage font-semibold text-sm uppercase tracking-wider">Secção 03 · Evidência Empírica</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-forest mt-2">Caso de Referência: CER Telheiras (Lisboa)</h2>
+            <p class="text-gray-600 mt-3 max-w-3xl text-base leading-relaxed">
+                A primeira Comunidade de Energia Renovável de base cidadã em Lisboa demonstra a viabilidade institucional e social da partilha de energia solar gerada em equipamentos públicos de bairro.
+            </p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-200/80 overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+                <!-- Coluna Esquerda: Ecossistema de Parceiros -->
+                <div class="lg:col-span-5 bg-forest text-white p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-solar text-xs font-semibold mb-4">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                            <span>Freguesia do Lumiar, Lisboa</span>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl mb-4">Parceria Local de Telheiras</h3>
+                        <p class="text-gray-200 text-sm leading-relaxed mb-6">
+                            O projeto assenta numa governação multi-ator que combina enraizamento comunitário, legitimidade autárquica e conhecimento técnico-cooperativo:
+                        </p>
+
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-sage/60 flex items-center justify-center text-solar shrink-0 mt-0.5">
+                                    <i data-lucide="home" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-sm text-white">Associação de Residentes de Telheiras (ART)</h4>
+                                    <p class="text-xs text-gray-300">Mobilização cívica, mediação comunitária e gestão participativa no território.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-sage/60 flex items-center justify-center text-solar shrink-0 mt-0.5">
+                                    <i data-lucide="landmark" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-sm text-white">Junta de Freguesia do Lumiar</h4>
+                                    <p class="text-xs text-gray-300">Cedência da cobertura de edifício público (Escola Básica) e sinalização social.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-sage/60 flex items-center justify-center text-solar shrink-0 mt-0.5">
+                                    <i data-lucide="zap" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-sm text-white">Coopérnico</h4>
+                                    <p class="text-xs text-gray-300">Cooperativa de energias renováveis responsável pelo modelo financeiro e técnico.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-sage/60 flex items-center justify-center text-solar shrink-0 mt-0.5">
+                                    <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-sm text-white">Lisboa E-Nova</h4>
+                                    <p class="text-xs text-gray-300">Agência de Energia e Ambiente de Lisboa: apoio técnico e monitorização.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-white/15 text-xs text-gray-300">
+                        <span class="font-semibold text-solar">Nota metodológica:</span> Modelo validado no terreno com ligação à rede pública (DGEG / E-REDES).
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Funcionamento no Terreno e Replicabilidade -->
+                <div class="lg:col-span-7 p-6 sm:p-8 lg:p-10 space-y-8">
+                    <div>
+                        <h4 class="font-display font-bold text-lg text-forest mb-3 flex items-center gap-2">
+                            <i data-lucide="workflow" class="w-5 h-5 text-sage"></i>
+                            <span>Como funciona a partilha no terreno</span>
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="p-4 rounded-xl bg-cream border border-gray-200/70">
+                                <span class="text-xs font-bold text-sage uppercase">Fase 1</span>
+                                <h5 class="font-semibold text-sm text-forest mt-1">Geração Local</h5>
+                                <p class="text-xs text-gray-600 mt-1">Painéis fotovoltaicos instalados na cobertura da escola abastecem primeiro o próprio edifício escolar.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-cream border border-gray-200/70">
+                                <span class="text-xs font-bold text-sage uppercase">Fase 2</span>
+                                <h5 class="font-semibold text-sm text-forest mt-1">Excedente Partilhado</h5>
+                                <p class="text-xs text-gray-600 mt-1">A energia excedente (sobretudo aos fins de semana e férias escolares) é injetada na rede de proximidade.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-cream border border-gray-200/70">
+                                <span class="text-xs font-bold text-sage uppercase">Fase 3</span>
+                                <h5 class="font-semibold text-sm text-forest mt-1">Inclusão Social</h5>
+                                <p class="text-xs text-gray-600 mt-1">Famílias do bairro e agregados vulneráveis recebem créditos de energia limpa a custo reduzido ou nulo.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-gray-100 pt-6">
+                        <h4 class="font-display font-bold text-lg text-forest mb-3 flex items-center gap-2">
+                            <i data-lucide="copy" class="w-5 h-5 text-sage"></i>
+                            <span>Potencial de Replicação Municipal</span>
+                        </h4>
+                        <p class="text-sm text-gray-700 leading-relaxed mb-4">
+                            O caso de Telheiras evidencia que os <strong>edifícios escolares e equipamentos municipais</strong> possuem perfis de consumo complementares aos das habitações (picos escolares diurnos vs. fins de semana e períodos não letivos).
+                        </p>
+                        <div class="bg-cream rounded-xl p-4 border border-gray-200/80 space-y-2 text-sm text-gray-700">
+                            <div class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-sage shrink-0 mt-1"></i>
+                                <span><strong>Baixa barreira fundiária:</strong> Elimina a complexidade das assembleias de condóminos privados ao usar património público.</span>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-sage shrink-0 mt-1"></i>
+                                <span><strong>Combate estrutural à pobreza energética:</strong> Permite integrar habitação municipal ou famílias referenciadas pelas Comissões Sociais de Freguesia.</span>
+                            </div>
+                            <div class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-sage shrink-0 mt-1"></i>
+                                <span><strong>Aprendizagem institucional:</strong> Cria protocolos replicáveis noutras freguesias urbanas e vilas do interior do país.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secção 4: Simulador Interativo de Partilha Energética Comunitária -->
+    <section id="simulador" class="py-16 md:py-24 bg-forest text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="text-solar font-semibold text-sm uppercase tracking-wider">Secção 04 · Demonstração Prática</span>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl mt-2">Simulador de Impacto Comunitário</h2>
+                <p class="text-gray-200 mt-3 text-base leading-relaxed">
+                    Ferramenta de apoio à discussão do grupo de trabalho. Ajuste os parâmetros técnicos e sociais abaixo para simular o desempenho ambiental, económico e redistributivo de uma CER num edifício público municipal.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Painel de Controlo (Sliders) -->
+                <div class="lg:col-span-5 bg-white text-gray-800 rounded-2xl p-6 sm:p-8 shadow-lg flex flex-col justify-between">
+                    <div class="space-y-7">
+                        <div class="flex items-center justify-between border-b border-gray-100 pb-4">
+                            <h3 class="font-display font-bold text-lg text-forest">Parâmetros da CER</h3>
+                            <button id="reset-sim-btn" class="text-xs font-semibold text-sage hover:text-forest underline underline-offset-2 transition-colors">
+                                Repor valores padrão
+                            </button>
+                        </div>
+
+                        <!-- Slider 1: Potência Solar Instalada -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="slider-potencia" class="text-sm font-semibold text-gray-700">
+                                    Potência Solar no Edifício Público
+                                </label>
+                                <span id="val-potencia" class="px-2.5 py-1 rounded-lg bg-forest text-solar font-bold text-sm">
+                                    80 kWp
+                                </span>
+                            </div>
+                            <input type="range" id="slider-potencia" min="30" max="150" step="5" value="80">
+                            <div class="flex justify-between text-xs text-gray-400 mt-1">
+                                <span>30 kWp (Pequena escola)</span>
+                                <span>150 kWp (Pavilhão/Mercado)</span>
+                            </div>
+                        </div>
+
+                        <!-- Slider 2: Número de Famílias Aderentes -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="slider-familias" class="text-sm font-semibold text-gray-700">
+                                    Número Total de Famílias Aderentes
+                                </label>
+                                <span id="val-familias" class="px-2.5 py-1 rounded-lg bg-forest text-solar font-bold text-sm">
+                                    60 agregados
+                                </span>
+                            </div>
+                            <input type="range" id="slider-familias" min="20" max="120" step="5" value="60">
+                            <div class="flex justify-between text-xs text-gray-400 mt-1">
+                                <span>20 agregados</span>
+                                <span>120 agregados</span>
+                            </div>
+                        </div>
+
+                        <!-- Slider 3: Percentagem de Quota Solidária -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="slider-quota" class="text-sm font-semibold text-gray-700">
+                                    Quota Solidária (Pobreza Energética)
+                                </label>
+                                <span id="val-quota" class="px-2.5 py-1 rounded-lg bg-solar text-forest font-bold text-sm">
+                                    25%
+                                </span>
+                            </div>
+                            <input type="range" id="slider-quota" min="10" max="40" step="5" value="25">
+                            <div class="flex justify-between text-xs text-gray-400 mt-1">
+                                <span>10% (Mínimo social)</span>
+                                <span>40% (Forte redistribuição)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Premissas de Cálculo -->
+                    <div class="mt-8 pt-4 border-t border-gray-200 text-xs text-gray-500 space-y-1">
+                        <p><strong>Premissas técnicas (Portugal Continental):</strong></p>
+                        <p>• Produtividade solar média: 1.450 kWh/kWp/ano (orientação otimizada).</p>
+                        <p>• Autoconsumo do edifício público: 30% | Excedente partilhado na CER: 70%.</p>
+                        <p>• Tarifa evitada de referência: 0,21 €/kWh (incl. taxas e IVA).</p>
+                    </div>
+                </div>
+
+                <!-- Painel de Resultados Dinâmicos -->
+                <div class="lg:col-span-7 flex flex-col justify-between space-y-6">
+                    <!-- Cartões de Métricas Principais -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                        <!-- Métrica 1: Produção Anual -->
+                        <div class="bg-sage/40 border border-white/15 rounded-2xl p-6 backdrop-blur-sm">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-gray-200">Produção Anual Estimada</span>
+                                <i data-lucide="sun" class="w-5 h-5 text-solar"></i>
+                            </div>
+                            <div class="font-display font-extrabold text-3xl sm:text-4xl text-white" id="res-producao">
+                                116,0 MWh
+                            </div>
+                            <p class="text-xs text-gray-300 mt-2" id="res-partilhada">
+                                Dos quais 81,2 MWh partilhados com a comunidade
+                            </p>
+                        </div>
+
+                        <!-- Métrica 2: Famílias Vulneráveis Apoiadas -->
+                        <div class="bg-solar text-forest rounded-2xl p-6 shadow-md">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold uppercase tracking-wider text-forest/80">Famílias Vulneráveis Apoiadas</span>
+                                <i data-lucide="heart-handshake" class="w-5 h-5 text-forest"></i>
+                            </div>
+                            <div class="font-display font-extrabold text-3xl sm:text-4xl text-forest" id="res-vulneraveis">
+                                15 famílias
+                            </div>
+                            <p class="text-xs text-forest/85 font-medium mt-2" id="res-poupanca-vuln">
+                                Poupança estimada de ~284 €/ano por agregado vulnerável
+                            </p>
+                        </div>
+
+                        <!-- Métrica 3: Poupança Média por Família Regular -->
+                        <div class="bg-sage/40 border border-white/15 rounded-2xl p-6 backdrop-blur-sm">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-gray-200">Poupança Média (Membro Regular)</span>
+                                <i data-lucide="euro" class="w-5 h-5 text-solar"></i>
+                            </div>
+                            <div class="font-display font-extrabold text-3xl sm:text-4xl text-white" id="res-poupanca-media">
+                                284 €/ano
+                            </div>
+                            <p class="text-xs text-gray-300 mt-2">
+                                Redução direta na fatura elétrica anual (45 agregados)
+                            </p>
+                        </div>
+
+                        <!-- Métrica 4: Emissões CO2 Evitadas -->
+                        <div class="bg-sage/40 border border-white/15 rounded-2xl p-6 backdrop-blur-sm">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-gray-200">Emissões de CO₂ Evitadas</span>
+                                <i data-lucide="leaf" class="w-5 h-5 text-solar"></i>
+                            </div>
+                            <div class="font-display font-extrabold text-3xl sm:text-4xl text-white" id="res-co2">
+                                23,2 ton/ano
+                            </div>
+                            <p class="text-xs text-gray-300 mt-2">
+                                Fator de emissão médio evitado (0,20 kg CO₂/kWh)
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Barra de Destaque: Sustentabilidade Forte (Solo Poupado) -->
+                    <div class="bg-white/10 border border-white/15 rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-solar/20 text-solar flex items-center justify-center shrink-0">
+                                <i data-lucide="trees" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-base text-white">Indicador de Sustentabilidade Forte: Solo Natural Poupado</h4>
+                                <p class="text-xs text-gray-300 mt-1 leading-relaxed">
+                                    Ao instalar os módulos na cobertura pública existente em vez de ocupar terreno agrícola ou florestal, evita-se a artificialização direta do solo.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="sm:text-right shrink-0 bg-forest/80 px-4 py-2.5 rounded-xl border border-white/10">
+                            <span class="font-display font-extrabold text-2xl text-solar block" id="res-solo">640 m²</span>
+                            <span class="text-[11px] text-gray-300 uppercase tracking-wider">Área preservada</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secção 5: Perguntas de Apoio (Guiding Questions) & Referências Bibliográficas -->
+    <section id="fundamentacao" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+            <span class="text-sage font-semibold text-sm uppercase tracking-wider">Secção 05 · Rigor Académico</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-forest mt-2">Perguntas de Apoio &amp; Fundamentação Teórica</h2>
+            <p class="text-gray-600 mt-3 max-w-3xl text-base leading-relaxed">
+                Questões orientadoras da investigação (Guiding Questions) estruturadas por dimensão analítica e quadro bibliográfico de referência da Unidade Curricular.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Acordeão Interativo com as 4 Perguntas de Investigação -->
+            <div class="lg:col-span-7 space-y-3">
+                <h3 class="font-display font-bold text-lg text-forest mb-4">Perguntas de Investigação Priorizadas</h3>
+
+                <!-- Item 1: Socioeconómica -->
+                <div class="bg-white rounded-2xl border border-gray-200/80 overflow-hidden shadow-sm">
+                    <button type="button" class="accordion-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-cream/60 transition-colors" aria-expanded="true" onclick="toggleAccordion('acc-1', this)">
+                        <div class="flex items-center gap-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-forest text-solar text-xs font-bold">01</span>
+                            <span class="font-display font-bold text-base text-forest">Dimensão Socioeconómica</span>
+                        </div>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-sage transition-transform duration-200 rotate-180"></i>
+                    </button>
+                    <div id="acc-1" class="px-6 pb-5 pt-1 text-sm text-gray-700 border-t border-gray-100">
+                        <p class="font-semibold text-forest mb-2">
+                            Como garantir que famílias em situação de pobreza energética participam e beneficiam da CER sem dispor de capital inicial ou habitação própria?
+                        </p>
+                        <p class="text-gray-600 leading-relaxed">
+                            Explora mecanismos de financiamento cruzado (quota solidária suportada pelos excedentes ou por investimento público municipal), isenção de joias de adesão para agregados elegíveis pela tarifa social de energia e contratos de partilha independentes do regime de propriedade do imóvel.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 2: Governação -->
+                <div class="bg-white rounded-2xl border border-gray-200/80 overflow-hidden shadow-sm">
+                    <button type="button" class="accordion-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-cream/60 transition-colors" aria-expanded="false" onclick="toggleAccordion('acc-2', this)">
+                        <div class="flex items-center gap-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-forest text-solar text-xs font-bold">02</span>
+                            <span class="font-display font-bold text-base text-forest">Dimensão de Governação</span>
+                        </div>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-sage transition-transform duration-200"></i>
+                    </button>
+                    <div id="acc-2" class="hidden px-6 pb-5 pt-1 text-sm text-gray-700 border-t border-gray-100">
+                        <p class="font-semibold text-forest mb-2">
+                            Que regras institucionais asseguram uma governação democrática, transparente e resiliente da energia enquanto bem comum local?
+                        </p>
+                        <p class="text-gray-600 leading-relaxed">
+                            Aplica os oito princípios de desenho institucional de Elinor Ostrom (1990), destacando a delimitação clara da comunidade, a participação dos utilizadores na modificação das regras operacionais, a monitorização acessível dos fluxos de energia e mecanismos locais de resolução de conflitos.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 3: Técnica e Ambiental -->
+                <div class="bg-white rounded-2xl border border-gray-200/80 overflow-hidden shadow-sm">
+                    <button type="button" class="accordion-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-cream/60 transition-colors" aria-expanded="false" onclick="toggleAccordion('acc-3', this)">
+                        <div class="flex items-center gap-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-forest text-solar text-xs font-bold">03</span>
+                            <span class="font-display font-bold text-base text-forest">Dimensão Técnica e Ambiental</span>
+                        </div>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-sage transition-transform duration-200"></i>
+                    </button>
+                    <div id="acc-3" class="hidden px-6 pb-5 pt-1 text-sm text-gray-700 border-t border-gray-100">
+                        <p class="font-semibold text-forest mb-2">
+                            Qual o potencial técnico das coberturas de edifícios públicos municipais para suprir necessidades locais sem comprometer ecossistemas terrestres?
+                        </p>
+                        <p class="text-gray-600 leading-relaxed">
+                            Avalia a complementaridade entre os perfis de carga de escolas ou edifícios administrativos e os consumos residenciais, minimizando perdas na rede de baixa tensão e respeitando os limites biofísicos preconizados pela Sustentabilidade Forte.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 4: Institucional e Legal -->
+                <div class="bg-white rounded-2xl border border-gray-200/80 overflow-hidden shadow-sm">
+                    <button type="button" class="accordion-btn w-full px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-cream/60 transition-colors" aria-expanded="false" onclick="toggleAccordion('acc-4', this)">
+                        <div class="flex items-center gap-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-forest text-solar text-xs font-bold">04</span>
+                            <span class="font-display font-bold text-base text-forest">Dimensão Institucional e Legal</span>
+                        </div>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-sage transition-transform duration-200"></i>
+                    </button>
+                    <div id="acc-4" class="hidden px-6 pb-5 pt-1 text-sm text-gray-700 border-t border-gray-100">
+                        <p class="font-semibold text-forest mb-2">
+                            De que forma o quadro regulatório português (DL n.º 15/2022 e ELPPE 2023–2050) facilita ou entrava a criação de CER lideradas por parcerias cívico-municipais?
+                        </p>
+                        <p class="text-gray-600 leading-relaxed">
+                            Analisa os critérios de proximidade geográfica, os tempos de licenciamento na DGEG, a gestão dos coeficientes de partilha junto do operador de rede (E-REDES) e o papel das autarquias enquanto facilitadoras administrativas e financeiras.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lista de Referências Bibliográficas (PT-PT) -->
+            <div class="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-8 border border-gray-200/80 shadow-sm">
+                <div class="flex items-center gap-2.5 mb-5">
+                    <i data-lucide="book-open" class="w-5 h-5 text-sage"></i>
+                    <h3 class="font-display font-bold text-lg text-forest">Referências Bibliográficas</h3>
+                </div>
+                <ul class="space-y-4 text-xs sm:text-sm text-gray-700 leading-relaxed">
+                    <li class="pl-3 border-l-2 border-sage">
+                        <strong>Decreto-Lei n.º 15/2022</strong>, de 14 de janeiro. Estabelece a organização e o funcionamento do Sistema Elétrico Nacional (transposição da Diretiva (UE) 2018/2001 relativa às Comunidades de Energia Renovável). <em>Diário da República</em>, 1.ª série, n.º 10.
+                    </li>
+                    <li class="pl-3 border-l-2 border-sage">
+                        <strong>ELPPE (2024)</strong>. <em>Estratégia Nacional de Longo Prazo para o Combate à Pobreza Energética 2023–2050</em>. Resolução do Conselho de Ministros n.º 11/2024. República Portuguesa.
+                    </li>
+                    <li class="pl-3 border-l-2 border-sage">
+                        <strong>IMVF (2025)</strong>. <em>Transição Justa e Cidadania Global: Desafios da Equidade Climática e Energética em Contexto Local</em>. Instituto Marquês de Valle Flôr.
+                    </li>
+                    <li class="pl-3 border-l-2 border-sage">
+                        <strong>Ostrom, E. (1990)</strong>. <em>Governing the Commons: The Evolution of Institutions for Collective Action</em>. Cambridge University Press.
+                    </li>
+                    <li class="pl-3 border-l-2 border-sage">
+                        <strong>Quintão, C., &amp; Marquese, R. (2023)</strong>. Comunidades de energia renovável e inovação social em Portugal: potencialidades e barreiras institucionais. <em>Revista Crítica de Ciências Sociais</em>.
+                    </li>
+                    <li class="pl-3 border-l-2 border-sage">
+                        <strong>Sugahara, C. R., &amp; Rodrigues, E. L. (2019)</strong>. Desenvolvimento sustentável e sustentabilidade forte: limites biofísicos e justiça intergeracional. <em>Ambiente &amp; Sociedade</em>.
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé Discreto -->
+    <footer class="bg-white border-t border-gray-200 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-sage"></span>
+                <span>Protótipo académico para discussão do grupo de trabalho · Mestrado em Cidadania Ambiental e Participação (Universidade Aberta — UAb).</span>
+            </div>
+            <div class="text-gray-400">
+                UC: Transição para uma Cidadania Global Sustentável
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lógica Interativa (Menu Mobile, Acordeão e Simulador) -->
+    <script>
+        // Inicializar ícones Lucide
+        lucide.createIcons();
+
+        // 1. Navegação Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Acordeão das Perguntas de Apoio (Guiding Questions)
+        function toggleAccordion(targetId, btnElement) {
+            const content = document.getElementById(targetId);
+            const icon = btnElement.querySelector('svg');
+            const isExpanded = btnElement.getAttribute('aria-expanded') === 'true';
+
+            if (isExpanded) {
+                content.classList.add('hidden');
+                btnElement.setAttribute('aria-expanded', 'false');
+                if (icon) icon.classList.remove('rotate-180');
+            } else {
+                content.classList.remove('hidden');
+                btnElement.setAttribute('aria-expanded', 'true');
+                if (icon) icon.classList.add('rotate-180');
+            }
+        }
+
+        // 3. Destaque visual subtil nos cartões dos pilares ao clicar
+        function togglePilarDetail(id) {
+            const card = document.getElementById(id).parentElement;
+            card.classList.toggle('ring-2');
+            card.classList.toggle('ring-solar');
+        }
+
+        // 4. Simulador de Impacto Comunitário em Tempo Real
+        const sliderPotencia = document.getElementById('slider-potencia');
+        const sliderFamilias = document.getElementById('slider-familias');
+        const sliderQuota = document.getElementById('slider-quota');
+        const resetSimBtn = document.getElementById('reset-sim-btn');
+
+        const valPotencia = document.getElementById('val-potencia');
+        const valFamilias = document.getElementById('val-familias');
+        const valQuota = document.getElementById('val-quota');
+
+        const resProducao = document.getElementById('res-producao');
+        const resPartilhada = document.getElementById('res-partilhada');
+        const resVulneraveis = document.getElementById('res-vulneraveis');
+        const resPoupancaVuln = document.getElementById('res-poupanca-vuln');
+        const resPoupancaMedia = document.getElementById('res-poupanca-media');
+        const resCo2 = document.getElementById('res-co2');
+        const resSolo = document.getElementById('res-solo');
+
+        // Formatação numérica em Português de Portugal
+        const formatNumber = (num, decimals = 1) => {
+            return num.toLocaleString('pt-PT', {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals
+            });
+        };
+
+        function atualizarSimulador() {
+            const potencia = parseFloat(sliderPotencia.value); // kWp
+            const familias = parseInt(sliderFamilias.value, 10); // total agregados
+            const quotaPct = parseFloat(sliderQuota.value) / 100; // % quota solidária
+
+            // Atualizar etiquetas dos sliders
+            valPotencia.textContent = `${potencia} kWp`;
+            valFamilias.textContent = `${familias} agregados`;
+            valQuota.textContent = `${Math.round(quotaPct * 100)}%`;
+
+            // Premissas técnicas e económicas
+            const produtividadeAnual = 1450; // kWh por kWp instalado em Portugal
+            const fatorPartilhaCER = 0.70; // 70% excedente partilhado com famílias (30% consumido pela escola/edifício)
+            const tarifaEvitada = 0.21; // €/kWh
+            const fatorEmissaoCO2 = 0.20; // kg CO2 evitado por kWh renovável
+            const areaPorKwp = 8; // m² de área de cobertura ocupada por kWp
+
+            // Cálculos
+            const producaoTotalKwh = potencia * produtividadeAnual;
+            const producaoTotalMwh = producaoTotalKwh / 1000;
+            const energiaPartilhadaKwh = producaoTotalKwh * fatorPartilhaCER;
+            const energiaPartilhadaMwh = energiaPartilhadaKwh / 1000;
+
+            // Distribuição social
+            const familiasVulneraveis = Math.max(1, Math.round(familias * quotaPct));
+            const familiasRegulares = Math.max(1, familias - familiasVulneraveis);
+
+            const energiaQuotaSolidariaKwh = energiaPartilhadaKwh * quotaPct;
+            const energiaQuotaRegularKwh = energiaPartilhadaKwh * (1 - quotaPct);
+
+            // Poupanças anuais (€)
+            const poupancaPorVulneravel = (energiaQuotaSolidariaKwh / familiasVulneraveis) * tarifaEvitada;
+            const poupancaPorRegular = (energiaQuotaRegularKwh / familiasRegulares) * tarifaEvitada;
+
+            // Impacto ambiental e territorial
+            const co2EvitadoTon = (producaoTotalKwh * fatorEmissaoCO2) / 1000;
+            const soloPoupadoM2 = Math.round(potencia * areaPorKwp);
+
+            // Renderizar resultados
+            resProducao.textContent = `${formatNumber(producaoTotalMwh, 1)} MWh`;
+            resPartilhada.textContent = `Dos quais ${formatNumber(energiaPartilhadaMwh, 1)} MWh partilhados com a comunidade`;
+            
+            resVulneraveis.textContent = `${familiasVulneraveis} ${familiasVulneraveis === 1 ? 'família' : 'famílias'}`;
+            resPoupancaVuln.textContent = `Poupança estimada de ~${Math.round(poupancaPorVulneravel)} €/ano por agregado vulnerável`;
+
+            resPoupancaMedia.textContent = `${Math.round(poupancaPorRegular)} €/ano`;
+            resCo2.textContent = `${formatNumber(co2EvitadoTon, 1)} ton/ano`;
+            resSolo.textContent = `${soloPoupadoM2.toLocaleString('pt-PT')} m²`;
+        }
+
+        // Eventos dos sliders
+        sliderPotencia.addEventListener('input', atualizarSimulador);
+        sliderFamilias.addEventListener('input', atualizarSimulador);
+        sliderQuota.addEventListener('input', atualizarSimulador);
+
+        // Botão de reposição
+        resetSimBtn.addEventListener('click', () => {
+            sliderPotencia.value = 80;
+            sliderFamilias.value = 60;
+            sliderQuota.value = 25;
+            atualizarSimulador();
+        });
+
+        // Inicializar valores ao carregar a página
+        window.addEventListener('DOMContentLoaded', atualizarSimulador);
+    </script>
+</body>
+</html>
