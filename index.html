@@ -757,11 +757,11 @@
     }
 
     dotBtns.forEach((d) => d.addEventListener("click", () => renderSlide(Number(d.dataset.slide))));
-    setInterval(() => { if (slidePlaying) renderSlide(slideIdx + 1); }, 2000);
+    setInterval(() => { if (slidePlaying) renderSlide(slideIdx + 1); }, 4000);
 
     toggleSlideBtn.addEventListener("click", () => {
       slidePlaying = !slidePlaying;
-      toggleSlideBtn.textContent = slidePlaying ? "⏸ Pausar (2s)" : "▶ Retomar (2s)";
+      toggleSlideBtn.textContent = slidePlaying ? "⏸ Pausar (4s)" : "▶ Retomar (4s)";
     });
 
     const pInfo = {
