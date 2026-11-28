@@ -16,7 +16,6 @@
       --navy-2: #134074;
       --teal: #0e8a7d;
       --teal-bright: #14b8a6;
-      --amber: #e59a00;
       --ink: #16222c;
       --muted: #526473;
       --line: rgba(11, 37, 69, 0.11);
@@ -137,29 +136,7 @@
     .hero-banner p {
       font-size: 1.04rem;
       color: rgba(255, 255, 255, 0.92);
-      margin-bottom: 1.5rem;
     }
-
-    .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.75rem 1.25rem;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.18s ease, background 0.2s ease;
-    }
-
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary { background: var(--teal-bright); color: var(--navy); }
-    .btn-outline { background: rgba(255, 255, 255, 0.12); color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.45); }
-    .btn-light { background: var(--surface); color: var(--navy); border: 1.5px solid var(--line); }
 
     section { padding: 3.4rem 0; }
 
@@ -187,6 +164,23 @@
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.35rem; }
     @media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.75rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn-light { background: var(--surface); color: var(--navy); border: 1.5px solid var(--line); }
+
     .slideshow-card { display: grid; grid-template-columns: 1.25fr 0.9fr; gap: 1.5rem; align-items: center; }
     @media (max-width: 900px) { .slideshow-card { grid-template-columns: 1fr; } }
 
@@ -203,7 +197,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: opacity 0.25s ease;
     }
 
     .slide-badge {
@@ -273,6 +266,19 @@
       max-width: 440px;
     }
 
+    #ods-side-card {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 1.45rem;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    #ods-side-card.expanded-pulse {
+      transform: scale(1.018);
+      box-shadow: 0 16px 34px rgba(11, 37, 69, 0.14);
+    }
+
     .metric-mini {
       background: var(--surface-soft);
       border-radius: 14px;
@@ -327,11 +333,15 @@
     .vid-link { color: var(--navy-2); font-weight: 700; text-decoration: none; font-size: 0.88rem; }
     .vid-link:hover { text-decoration: underline; color: var(--teal); }
 
+    .ref-list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.87rem; }
+    .ref-list a { color: var(--navy-2); font-weight: 700; text-decoration: none; }
+    .ref-list a:hover { text-decoration: underline; color: var(--teal); }
+    .ref-list span { display: block; color: var(--muted); font-size: 0.8rem; }
+
     footer {
       background: var(--navy);
       color: rgba(255, 255, 255, 0.88);
       padding: 2.5rem 0;
-      margin-top: 2rem;
     }
 
     .footer-grid {
@@ -360,6 +370,7 @@
           <li><a href="#criar-cer">Criar uma CER</a></li>
           <li><a href="#simulador">Simulador</a></li>
           <li><a href="#videos">Vídeos</a></li>
+          <li><a href="#referencias">Legislação &amp; Fontes</a></li>
         </ul>
       </nav>
     </div>
@@ -374,10 +385,6 @@
           <p>
             A transição energética vai muito além da troca de fontes de energia: passa pelo conforto nas moradias, pelo combate à pobreza energética, pela autonomia de comunidades remotas e pela participação ativa dos cidadãos na construção de soluções justas.
           </p>
-          <div class="btn-row">
-            <a href="#grafico-ods" class="btn btn-primary">🎯 Explorar Gráfico dos 17 ODS</a>
-            <a href="#simulador" class="btn btn-outline">⚙️ Abrir Simulador</a>
-          </div>
         </div>
       </div>
     </section>
@@ -388,15 +395,15 @@
           <div class="sec-eyebrow">Realidades em Movimento</div>
           <h2>Coberturas urbanas, comunidades remotas e cidadania</h2>
           <p class="sec-sub">
-            As imagens alternam automaticamente a cada 2 segundos para ilustrar diferentes contextos de acesso à energia renovável e participação comunitária.
+            As imagens alternam automaticamente a cada 4 segundos para ilustrar diferentes contextos de acesso à energia renovável e participação comunitária.
           </p>
         </div>
 
         <div class="card slideshow-card">
           <div>
             <div class="slide-frame">
-              <img id="slide-img" src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1200&q=80" alt="Telhados de edifícios com painéis solares" />
-              <span class="slide-badge" id="slide-badge">1 / 4 · Telhados de edifícios e partilha local</span>
+              <img id="slide-img" src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1200&q=80" alt="Telhados de prédios com painéis solares" />
+              <span class="slide-badge" id="slide-badge">1 / 4 · Telhados de prédios e partilha local</span>
             </div>
             <div class="slide-dots">
               <button type="button" class="dot-btn active" data-slide="0" aria-label="Imagem 1"></button>
@@ -404,17 +411,17 @@
               <button type="button" class="dot-btn" data-slide="2" aria-label="Imagem 3"></button>
               <button type="button" class="dot-btn" data-slide="3" aria-label="Imagem 4"></button>
               <button type="button" class="btn btn-light" id="toggle-slide-btn" style="padding:0.35rem 0.75rem; font-size:0.78rem; margin-left:auto;">
-                ⏸ Pausar (2s)
+                ⏸ Pausar (4s)
               </button>
             </div>
           </div>
 
           <div>
             <h3 id="slide-title" style="font-size:1.25rem; color:var(--navy); margin-bottom:0.5rem;">
-              Telhados de edifícios e autoconsumo coletivo
+              Cobertura de prédios e moradias com painéis solares
             </h3>
             <p id="slide-desc" style="color:var(--muted); margin-bottom:1rem;">
-              Aproveitar coberturas de prédios, escolas e espaços comunitários permite gerar eletricidade limpa na cidade sem ocupar novos solos e ajuda moradores sem telhado próprio a reduzir custos energéticos.
+              Instalar painéis solares em telhados de prédios residenciais e edifícios de bairro permite partilhar energia limpa entre vizinhos, apoiar famílias com menos recursos e evitar a ocupação de novos solos.
             </p>
             <div class="note-box" style="margin-top:0;">
               <strong>Por que importa para a cidadania:</strong> Famílias em casas arrendadas, prédios partilhados ou regiões isoladas enfrentam barreiras específicas de investimento e infraestrutura que exigem soluções coletivas e políticas públicas inclusivas.
@@ -435,11 +442,11 @@
         </div>
 
         <div class="p-tabs" role="tablist">
-          <button class="p-tab active" data-p="pessoas">Pessoas</button>
-          <button class="p-tab" data-p="planeta">Planeta</button>
-          <button class="p-tab" data-p="prosperidade">Prosperidade</button>
-          <button class="p-tab" data-p="paz">Paz &amp; Instituições</button>
-          <button class="p-tab" data-p="parcerias">Parcerias</button>
+          <button type="button" class="p-tab active" data-p="pessoas">Pessoas</button>
+          <button type="button" class="p-tab" data-p="planeta">Planeta</button>
+          <button type="button" class="p-tab" data-p="prosperidade">Prosperidade</button>
+          <button type="button" class="p-tab" data-p="paz">Paz &amp; Instituições</button>
+          <button type="button" class="p-tab" data-p="parcerias">Parcerias</button>
         </div>
 
         <div class="card">
@@ -472,7 +479,7 @@
           <div class="sec-eyebrow">Visualização Interativa · 17 ODS</div>
           <h2>Gráfico polar de contributo para os ODS</h2>
           <p class="sec-sub">
-            Passe o cursor ou toque em qualquer segmento para ver o nível de contribuição registado na referência da CER Telheiras/Lumiar no ODSlocal, e <strong>clique no segmento para abrir a página desse ODS no ODSlocal</strong>.
+            Clique ou passe o cursor num dos 17 segmentos para ampliar o destaque no gráfico e ver ao lado um resumo curto sobre o ODS e o respetivo valor.
           </p>
         </div>
 
@@ -480,38 +487,31 @@
           <div class="polar-stage">
             <svg id="polar-chart" width="420" height="420" viewBox="-170 -170 340 340" style="max-width:100%; height:auto;" role="img" aria-label="Gráfico polar interativo dos 17 Objetivos de Desenvolvimento Sustentável"></svg>
             <div class="polar-readout" id="polar-readout">
-              Passe o cursor num ODS para detalhes ou clique para abrir no ODSlocal.
+              Clique num segmento de 1 a 17 para ampliar e ver o detalhe ao lado.
             </div>
           </div>
 
-          <div>
-            <h3 style="font-size:1.3rem; color:var(--navy); margin-bottom:0.65rem;">
-              Como ler este gráfico circular
+          <div id="ods-side-card">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.75rem;">
+              <span id="ods-card-pill" style="background:var(--navy); color:#fff; padding:0.3rem 0.75rem; border-radius:999px; font-size:0.78rem; font-weight:800;">
+                ODS 7
+              </span>
+              <span id="ods-card-score" style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:0.95rem; color:var(--teal);">
+                Valor: 5 / 5
+              </span>
+            </div>
+
+            <h3 id="ods-card-title" style="font-size:1.25rem; color:var(--navy); margin-bottom:0.55rem;">
+              Energias renováveis e acessíveis
             </h3>
-            <p style="color:var(--muted); margin-bottom:1rem;">
-              Cada raio representa a intensidade relativa associada a cada Objetivo de Desenvolvimento Sustentável (escala de 0 a 5), com base nos dados estruturados da ficha pública da CER Telheiras/Lumiar (ID 1566) no ODSlocal. Ao clicar num número de 1 a 17, a página do respetivo ODS abre numa nova aba.
+
+            <p id="ods-card-desc" style="color:var(--muted); font-size:0.94rem; margin-bottom:0.85rem;">
+              Promove energia limpa, acessível e partilhada nas comunidades e habitações, reduzindo custos e apoiando famílias em situação de vulnerabilidade.
             </p>
-            <div class="res-grid" style="margin-bottom:0.8rem;">
-              <div class="res-item">
-                <div class="val">ODS 7 &amp; 13</div>
-                <div class="lbl">Destaque máximo (5/5)</div>
-              </div>
-              <div class="res-item">
-                <div class="val">ODS 11</div>
-                <div class="lbl">Comunidades sustentáveis (4/5)</div>
-              </div>
-              <div class="res-item">
-                <div class="val">ODS 1, 9 &amp; 12</div>
-                <div class="lbl">Apoio social, inovação e consumo (2/5)</div>
-              </div>
-              <div class="res-item">
-                <div class="val">ODS 3, 8 &amp; 10</div>
-                <div class="lbl">Saúde, trabalho e desigualdades (1/5)</div>
-              </div>
-            </div>
-            <div class="note-box">
-              <strong>Origem dos dados:</strong> Parâmetros extraídos da ficha pública do projeto na plataforma ODSlocal (não constituem medição em tempo real).
-            </div>
+
+            <span style="font-size:0.78rem; color:var(--muted); font-weight:600;">
+              Referência: perfil da CER Telheiras/Lumiar no ODSlocal (não é medição em direto)
+            </span>
           </div>
         </div>
       </div>
@@ -683,6 +683,116 @@
         </div>
       </div>
     </section>
+
+    <section id="referencias" style="background:#eef3f7; border-top:1px solid var(--line);">
+      <div class="container">
+        <div class="sec-head" style="margin-bottom:1.5rem;">
+          <div class="sec-eyebrow">Transparência &amp; Consulta</div>
+          <h2>Legislação, Programas de Apoio e Referências</h2>
+          <p class="sec-sub">
+            Fontes oficiais, enquadramento legal e estudos citados ao longo da investigação e da conversa em vídeo.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3 style="font-size:1.08rem; color:var(--navy); margin-bottom:0.75rem;">⚖️ Legislação &amp; Estratégias</h3>
+            <ul class="ref-list">
+              <li>
+                <a href="https://diariodarepublica.pt/dr/detalhe/decreto-lei/15-2022-177634016" target="_blank" rel="noopener noreferrer">
+                  Decreto-Lei n.º 15/2022 (Sistema Elétrico Nacional e CER) ↗
+                </a>
+                <span>Enquadramento legal do autoconsumo e Comunidades de Energia Renovável.</span>
+              </li>
+              <li>
+                <a href="https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/11-2024-836455264" target="_blank" rel="noopener noreferrer">
+                  Resolução do Conselho de Ministros n.º 11/2024 (ELPPE 2023–2050) ↗
+                </a>
+                <span>Estratégia Nacional de Longo Prazo para o Combate à Pobreza Energética.</span>
+              </li>
+              <li>
+                <a href="https://apambiente.pt/clima/plano-nacional-energia-e-clima-pnec" target="_blank" rel="noopener noreferrer">
+                  PNEC 2030 – Plano Nacional Energia e Clima (APA / DGEG) ↗
+                </a>
+                <span>Metas nacionais de descarbonização, eficiência e renováveis.</span>
+              </li>
+              <li>
+                <a href="https://portugal2030.pt/tag/transicao-justa/" target="_blank" rel="noopener noreferrer">
+                  Portugal 2030 – Planos Territoriais para uma Transição Justa ↗
+                </a>
+                <span>Apoio à reconversão de trabalhadores e territórios (Sines, Pego, Matosinhos).</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:1.08rem; color:var(--navy); margin-bottom:0.75rem;">🏠 Apoios &amp; Mediação Local</h3>
+            <ul class="ref-list">
+              <li>
+                <a href="https://www.fundoambiental.pt/apoios-prr/c13-eficiencia-energetica-em-edificios/06c13-i01-programa-vale-eficiencia-ii.aspx" target="_blank" rel="noopener noreferrer">
+                  Fundo Ambiental – Programa Vale Eficiência &amp; E-Lar ↗
+                </a>
+                <span>Pagamento direto ao fornecedor para famílias vulneráveis.</span>
+              </li>
+              <li>
+                <a href="https://www.adene.pt/multimedia/rede-espaco-energia/" target="_blank" rel="noopener noreferrer">
+                  ADENE – Rede de Espaços Energia ↗
+                </a>
+                <span>Balcões locais de atendimento presencial contra a exclusão digital e burocrática.</span>
+              </li>
+              <li>
+                <a href="https://www.dgeg.gov.pt/pt/areas-setoriais/energia/energias-renovaveis-e-sustentabilidade/autoconsumo-e-comunidades-de-energia/" target="_blank" rel="noopener noreferrer">
+                  DGEG – Autoconsumo e Comunidades de Energia ↗
+                </a>
+                <span>Procedimentos de registo e licenciamento em Portugal.</span>
+              </li>
+              <li>
+                <a href="https://odslocal.pt/projetos/comunidade-de-energia-renovavel-de-telheiras-1566" target="_blank" rel="noopener noreferrer">
+                  CER Telheiras/Lumiar – Ficha ODSlocal (ID 1566) ↗
+                </a>
+                <span>Caso de referência comunitária e inclusão social em Lisboa.</span>
+              </li>
+              <li>
+                <a href="http://vivertelheiras.pt/certelheiras/" target="_blank" rel="noopener noreferrer">
+                  Parceria Local de Telheiras – CER Telheiras ↗
+                </a>
+                <span>Informações locais e iniciativas da comunidade de bairro.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:1.08rem; color:var(--navy); margin-bottom:0.75rem;">📊 Dados &amp; Referências Académicas</h3>
+            <ul class="ref-list">
+              <li>
+                <a href="https://ec.europa.eu/eurostat/databrowser/view/ilc_mdes01/default/table" target="_blank" rel="noopener noreferrer">
+                  Eurostat (EU-SILC) – Incapacidade de manter a casa aquecida ↗
+                </a>
+                <span>Indicadores comparativos de pobreza energética em Portugal e na UE.</span>
+              </li>
+              <li>
+                <a href="https://observatoriodaenergia.pt/" target="_blank" rel="noopener noreferrer">
+                  Observatório da Energia (ADENE / DGEG) ↗
+                </a>
+                <span>Estatísticas nacionais de energia, eficiência e certificação de edifícios.</span>
+              </li>
+              <li>
+                <a href="https://www.erse.pt/eletricidade/tarifas-e-precos/regioes-autonomas/" target="_blank" rel="noopener noreferrer">
+                  ERSE – Setor Elétrico nas Regiões Autónomas (Açores) ↗
+                </a>
+                <span>Sistemas elétricos isolados, matriz energética insular e convergência tarifária.</span>
+              </li>
+              <li>
+                <a href="https://www.instituto-camoes.pt/images/ods_2edicao_web_pages.pdf" target="_blank" rel="noopener noreferrer">
+                  UNRIC – Guia sobre Desenvolvimento Sustentável (17 ODS e 5 Ps) ↗
+                </a>
+                <span>Referência base da UC sobre Agenda 2030 e cidadania global sustentável.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -712,26 +822,26 @@
     const slides = [
       {
         img: "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1200&q=80",
-        badge: "1 / 4 · Telhados de edifícios e partilha local",
-        title: "Telhados de edifícios e autoconsumo coletivo",
-        desc: "Aproveitar coberturas de prédios, escolas e espaços comunitários permite gerar eletricidade limpa na cidade sem ocupar novos solos e ajuda moradores sem telhado próprio a reduzir custos energéticos."
+        badge: "1 / 4 · Cobertura de prédios e moradias com painéis",
+        title: "Cobertura de prédios e moradias com painéis solares",
+        desc: "Instalar painéis solares em telhados de prédios residenciais e edifícios de bairro permite partilhar energia limpa entre vizinhos, apoiar famílias com menos recursos e evitar a ocupação de novos solos."
       },
       {
         img: "https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1200&q=80",
-        badge: "2 / 4 · Territórios remotos e autonomia energética",
+        badge: "2 / 4 · Locais remotos e autonomia energética",
         title: "Soluções renováveis em locais remotos e isolados",
         desc: "Em regiões afastadas das grandes redes ou com acesso difícil a infraestruturas, sistemas locais de energia renovável reduzem custos de transporte de combustível e aumentam a autonomia das comunidades."
       },
       {
-        img: "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1200&q=80",
-        badge: "3 / 4 · Comunidades indígenas e respeito territorial",
-        title: "Energia para comunidades indígenas com justiça e escuta",
-        desc: "Levar energia limpa a comunidades indígenas e tradicionais exige respeito pelos territórios, consulta prévia e modelos adequados às suas formas de vida e organização coletiva."
+        img: "https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=1200&q=80",
+        badge: "3 / 4 · Energia renovável e comunidades indígenas",
+        title: "Energia renovável para comunidades indígenas com respeito territorial",
+        desc: "Levar energia renovável a comunidades indígenas e tradicionais exige respeito pelos territórios, escuta das populações e soluções adaptadas à vida comunitária sem comprometer a floresta ou o solo."
       },
       {
-        img: "https://images.unsplash.com/photo-1497435334741-73c23ba9a8b9?auto=format&fit=crop&w=1200&q=80",
-        badge: "4 / 4 · Cidadania energética e moradias",
-        title: "Moradias mais justas e cidadania participativa",
+        img: "https://images.unsplash.com/photo-1545209463-e222df83206f?auto=format&fit=crop&w=1200&q=80",
+        badge: "4 / 4 · Cidadania energética e moradias justas",
+        title: "Moradias justas e cidadania participativa",
         desc: "A transição energética ganha força quando os cidadãos participam nas decisões, combatem a pobreza energética nas habitações e constroem bairros mais solidários."
       }
     ];
@@ -811,29 +921,37 @@
     });
 
     const sdgs = [
-      { n: 1, name: "Erradicar a pobreza", score: 2, color: "#E5243B" },
-      { n: 2, name: "Erradicar a fome", score: 0, color: "#DDA63A" },
-      { n: 3, name: "Saúde de qualidade", score: 1, color: "#4C9F38" },
-      { n: 4, name: "Educação de qualidade", score: 0, color: "#C5192D" },
-      { n: 5, name: "Igualdade de género", score: 0, color: "#FF3A21" },
-      { n: 6, name: "Água potável e saneamento", score: 0, color: "#26BDE2" },
-      { n: 7, name: "Energias renováveis e acessíveis", score: 5, color: "#FCC30B" },
-      { n: 8, name: "Trabalho digno e crescimento económico", score: 1, color: "#A21942" },
-      { n: 9, name: "Indústria, inovação e infraestruturas", score: 2, color: "#FD6925" },
-      { n: 10, name: "Reduzir as desigualdades", score: 1, color: "#DD1367" },
-      { n: 11, name: "Cidades e comunidades sustentáveis", score: 4, color: "#FD9D24" },
-      { n: 12, name: "Produção e consumo sustentáveis", score: 2, color: "#BF8B2E" },
-      { n: 13, name: "Ação climática", score: 5, color: "#3F7E44" },
-      { n: 14, name: "Proteger a vida marinha", score: 0, color: "#0A97D9" },
-      { n: 15, name: "Proteger a vida terrestre", score: 0, color: "#56C02B" },
-      { n: 16, name: "Paz, justiça e instituições eficazes", score: 0, color: "#00689D" },
-      { n: 17, name: "Parcerias para os objetivos", score: 0, color: "#19486A" }
+      { n: 1, name: "Erradicar a pobreza", score: 2, color: "#E5243B", desc: "Ajuda a combater a pobreza energética ao reduzir o peso da fatura nas famílias com menos recursos." },
+      { n: 2, name: "Erradicar a fome", score: 0, color: "#DDA63A", desc: "Liga-se ao uso sustentável do solo e à resiliência agrícola e alimentar das comunidades." },
+      { n: 3, name: "Saúde de qualidade", score: 1, color: "#4C9F38", desc: "Habitações com melhor conforto térmico favorecem a saúde e o bem-estar físico e mental." },
+      { n: 4, name: "Educação de qualidade", score: 0, color: "#C5192D", desc: "A literacia energética e a cidadania global reforçam escolhas conscientes e informadas." },
+      { n: 5, name: "Igualdade de género", score: 0, color: "#FF3A21", desc: "Promove participação equitativa nas decisões comunitárias e locais sobre energia e território." },
+      { n: 6, name: "Água potável e saneamento", score: 0, color: "#26BDE2", desc: "A gestão equilibrada dos recursos naturais protege também a água e os ecossistemas locais." },
+      { n: 7, name: "Energias renováveis e acessíveis", score: 5, color: "#FCC30B", desc: "Promove energia limpa, acessível e partilhada nas comunidades e habitações, reduzindo custos e apoiando famílias em situação de vulnerabilidade." },
+      { n: 8, name: "Trabalho digno e crescimento económico", score: 1, color: "#A21942", desc: "Valoriza a atividade local, a manutenção técnica e uma transição justa para trabalhadores e comunidades." },
+      { n: 9, name: "Indústria, inovação e infraestruturas", score: 2, color: "#FD6925", desc: "Apoia infraestruturas distribuídas e soluções de partilha energética em edifícios e bairros." },
+      { n: 10, name: "Reduzir as desigualdades", score: 1, color: "#DD1367", desc: "Facilita o acesso a energia limpa mesmo a quem não tem capital inicial nem telhado próprio." },
+      { n: 11, name: "Cidades e comunidades sustentáveis", score: 4, color: "#FD9D24", desc: "Reforça a autonomia energética, a proximidade e a coesão nos bairros e municípios." },
+      { n: 12, name: "Produção e consumo sustentáveis", score: 2, color: "#BF8B2E", desc: "Incentiva o uso eficiente da energia e a partilha de recursos em vez do desperdício." },
+      { n: 13, name: "Ação climática", score: 5, color: "#3F7E44", desc: "Contribui para reduzir emissões associadas ao consumo elétrico nas habitações e espaços locais." },
+      { n: 14, name: "Proteger a vida marinha", score: 0, color: "#0A97D9", desc: "A redução de pressões climáticas e ambientais beneficia também os ecossistemas costeiros e marinhos." },
+      { n: 15, name: "Proteger a vida terrestre", score: 0, color: "#56C02B", desc: "Usar telhados já construídos ajuda a poupar solos naturais, agrícolas e florestais." },
+      { n: 16, name: "Paz, justiça e instituições eficazes", score: 0, color: "#00689D", desc: "Regras transparentes e participação cidadã tornam a gestão coletiva mais justa e confiável." },
+      { n: 17, name: "Parcerias para os objetivos", score: 0, color: "#19486A", desc: "Depende da cooperação entre moradores, juntas de freguesia, municípios e entidades locais." }
     ];
 
     const polarSvg = document.getElementById("polar-chart");
     const polarReadout = document.getElementById("polar-readout");
+    const odsSideCard = document.getElementById("ods-side-card");
+    const odsCardPill = document.getElementById("ods-card-pill");
+    const odsCardScore = document.getElementById("ods-card-score");
+    const odsCardTitle = document.getElementById("ods-card-title");
+    const odsCardDesc = document.getElementById("ods-card-desc");
+
     const stepAngle = 360 / 17;
     const rCenter = 25, rMax = 114, rOuter = 146, rLabel = 158;
+    const barElements = [];
+    const outerElements = [];
 
     function toXY(radius, deg) {
       const rad = ((deg - 90) * Math.PI) / 180;
@@ -845,6 +963,35 @@
       const c = toXY(rIn, degB), d = toXY(rIn, degA);
       const large = degB - degA > 180 ? 1 : 0;
       return `M ${a.x.toFixed(2)} ${a.y.toFixed(2)} A ${rOut} ${rOut} 0 ${large} 1 ${b.x.toFixed(2)} ${b.y.toFixed(2)} L ${c.x.toFixed(2)} ${c.y.toFixed(2)} A ${rIn} ${rIn} 0 ${large} 0 ${d.x.toFixed(2)} ${d.y.toFixed(2)} Z`;
+    }
+
+    function selectSdg(s, idx, enlargeCard = false) {
+      barElements.forEach((b, i) => {
+        const isSelected = i === idx;
+        b.setAttribute("opacity", isSelected ? "1" : (sdgs[i].score > 0 ? "0.78" : "0.14"));
+        b.setAttribute("transform", isSelected ? "scale(1.045)" : "scale(1)");
+      });
+      outerElements.forEach((o, i) => {
+        const isSelected = i === idx;
+        o.setAttribute("transform", isSelected ? "scale(1.03)" : "scale(1)");
+        o.setAttribute("stroke", isSelected ? "#0b2545" : "none");
+        o.setAttribute("stroke-width", isSelected ? "1.6" : "0");
+      });
+
+      polarReadout.innerHTML = `ODS ${s.n} · ${s.name} — Valor: <strong>${s.score}/5</strong>`;
+      odsCardPill.textContent = `ODS ${s.n}`;
+      odsCardPill.style.background = s.color;
+      odsCardScore.textContent = `Valor: ${s.score} / 5`;
+      odsCardTitle.textContent = s.name;
+      odsCardDesc.textContent = s.desc;
+      odsSideCard.style.borderColor = s.color;
+
+      if (enlargeCard) {
+        odsSideCard.classList.remove("expanded-pulse");
+        void odsSideCard.offsetWidth;
+        odsSideCard.classList.add("expanded-pulse");
+        setTimeout(() => odsSideCard.classList.remove("expanded-pulse"), 320);
+      }
     }
 
     [1, 2, 3, 4, 5].forEach((level) => {
@@ -859,37 +1006,30 @@
       const startA = idx * stepAngle + 1.1;
       const endA = (idx + 1) * stepAngle - 1.1;
       const midA = idx * stepAngle + stepAngle / 2;
-      const odsUrl = `https://odslocal.pt/ods/${s.n}`;
 
       const outerArc = document.createElementNS("http://www.w3.org/2000/svg", "path");
       outerArc.setAttribute("d", arcSector(rOuter - 7, rOuter, startA, endA));
       outerArc.setAttribute("fill", s.color);
       outerArc.style.cursor = "pointer";
+      outerArc.style.transition = "transform 0.18s ease";
+      outerElements.push(outerArc);
       polarSvg.appendChild(outerArc);
 
       const barRadius = rCenter + ((rMax - rCenter) * s.score) / 5;
       const barArc = document.createElementNS("http://www.w3.org/2000/svg", "path");
       barArc.setAttribute("d", arcSector(rCenter, Math.max(rCenter, barRadius), startA, endA));
       barArc.setAttribute("fill", s.color);
-      barArc.setAttribute("opacity", s.score > 0 ? "0.92" : "0.14");
+      barArc.setAttribute("opacity", s.score > 0 ? "0.78" : "0.14");
       barArc.style.cursor = "pointer";
-      barArc.style.transition = "opacity 0.15s ease";
+      barArc.style.transition = "opacity 0.18s ease, transform 0.18s ease";
+      barElements.push(barArc);
 
-      const onHover = () => {
-        barArc.setAttribute("opacity", "1");
-        polarReadout.innerHTML = `ODS ${s.n} · ${s.name} — Nível <strong>${s.score}/5</strong> (clique para abrir no ODSlocal)`;
-      };
-      const onLeave = () => {
-        barArc.setAttribute("opacity", s.score > 0 ? "0.92" : "0.14");
-      };
-      const onOpen = () => {
-        window.open(odsUrl, "_blank", "noopener,noreferrer");
-      };
+      const onHover = () => selectSdg(s, idx, false);
+      const onClick = () => selectSdg(s, idx, true);
 
       [outerArc, barArc].forEach((el) => {
         el.addEventListener("mouseenter", onHover);
-        el.addEventListener("mouseleave", onLeave);
-        el.addEventListener("click", onOpen);
+        el.addEventListener("click", onClick);
       });
       polarSvg.appendChild(barArc);
 
@@ -904,7 +1044,7 @@
       label.style.cursor = "pointer";
       label.textContent = s.n;
       label.addEventListener("mouseenter", onHover);
-      label.addEventListener("click", onOpen);
+      label.addEventListener("click", onClick);
       polarSvg.appendChild(label);
     });
 
@@ -919,6 +1059,8 @@
     hubTxt.setAttribute("font-weight", "800"); hubTxt.setAttribute("fill", "#0b2545");
     hubTxt.textContent = "17 ODS";
     polarSvg.appendChild(hubTxt);
+
+    selectSdg(sdgs[6], 6, false);
 
     const cerSteps = [
       {
