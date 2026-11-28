@@ -402,8 +402,8 @@
         <div class="card slideshow-card">
           <div>
             <div class="slide-frame">
-              <img id="slide-img" src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1200&q=80" alt="Telhados de prédios com painéis solares" />
-              <span class="slide-badge" id="slide-badge">1 / 4 · Telhados de prédios e partilha local</span>
+              <img id="slide-img" src="imagens/Telhados de edifícios e autoconsumo coletivo.jpg" alt="Cobertura de prédios e moradias com painéis solares" />
+              <span class="slide-badge" id="slide-badge">1 / 4 · Cobertura de prédios e moradias com painéis</span>
             </div>
             <div class="slide-dots">
               <button type="button" class="dot-btn active" data-slide="0" aria-label="Imagem 1"></button>
@@ -821,25 +821,25 @@
   <script>
     const slides = [
       {
-        img: "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1200&q=80",
+        img: "imagens/Telhados de edifícios e autoconsumo coletivo.jpg",
         badge: "1 / 4 · Cobertura de prédios e moradias com painéis",
         title: "Cobertura de prédios e moradias com painéis solares",
         desc: "Instalar painéis solares em telhados de prédios residenciais e edifícios de bairro permite partilhar energia limpa entre vizinhos, apoiar famílias com menos recursos e evitar a ocupação de novos solos."
       },
       {
-        img: "https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1200&q=80",
+        img: "imagens/Soluções renováveis em locais remotos e isolados.webp",
         badge: "2 / 4 · Locais remotos e autonomia energética",
         title: "Soluções renováveis em locais remotos e isolados",
         desc: "Em regiões afastadas das grandes redes ou com acesso difícil a infraestruturas, sistemas locais de energia renovável reduzem custos de transporte de combustível e aumentam a autonomia das comunidades."
       },
       {
-        img: "https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=1200&q=80",
+        img: "imagens/Energia para comunidades indígenas com justiça e escuta.jpg",
         badge: "3 / 4 · Energia renovável e comunidades indígenas",
         title: "Energia renovável para comunidades indígenas com respeito territorial",
         desc: "Levar energia renovável a comunidades indígenas e tradicionais exige respeito pelos territórios, escuta das populações e soluções adaptadas à vida comunitária sem comprometer a floresta ou o solo."
       },
       {
-        img: "https://images.unsplash.com/photo-1545209463-e222df83206f?auto=format&fit=crop&w=1200&q=80",
+        img: "imagens/Moradias mais justas e cidadania participativa.jpg",
         badge: "4 / 4 · Cidadania energética e moradias justas",
         title: "Moradias justas e cidadania participativa",
         desc: "A transição energética ganha força quando os cidadãos participam nas decisões, combatem a pobreza energética nas habitações e constroem bairros mais solidários."
@@ -867,11 +867,11 @@
     }
 
     dotBtns.forEach((d) => d.addEventListener("click", () => renderSlide(Number(d.dataset.slide))));
-    setInterval(() => { if (slidePlaying) renderSlide(slideIdx + 1); }, 5000);
+    setInterval(() => { if (slidePlaying) renderSlide(slideIdx + 1); }, 4000);
 
     toggleSlideBtn.addEventListener("click", () => {
       slidePlaying = !slidePlaying;
-      toggleSlideBtn.textContent = slidePlaying ? "⏸ Pausar (5s)" : "▶ Retomar (5s)";
+      toggleSlideBtn.textContent = slidePlaying ? "⏸ Pausar (4s)" : "▶ Retomar (4s)";
     });
 
     const pInfo = {
