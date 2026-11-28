@@ -188,8 +188,8 @@
       position: relative;
       border-radius: 14px;
       overflow: hidden;
-      height: 310px;
-      background: var(--navy);
+      height: 320px;
+      background: #1e293b;
     }
 
     .slide-frame img {
@@ -203,7 +203,7 @@
       position: absolute;
       left: 12px;
       bottom: 12px;
-      background: rgba(11, 37, 69, 0.86);
+      background: rgba(11, 37, 69, 0.88);
       color: #fff;
       padding: 0.35rem 0.75rem;
       border-radius: 8px;
@@ -271,12 +271,7 @@
       border: 1.5px solid var(--line);
       border-radius: 16px;
       padding: 1.45rem;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-    }
-
-    #ods-side-card.expanded-pulse {
-      transform: scale(1.018);
-      box-shadow: 0 16px 34px rgba(11, 37, 69, 0.14);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
     .metric-mini {
@@ -402,7 +397,7 @@
         <div class="card slideshow-card">
           <div>
             <div class="slide-frame">
-              <img id="slide-img" src="imagens/Telhados de edifícios e autoconsumo coletivo.jpg" alt="Cobertura de prédios e moradias com painéis solares" />
+              <img id="slide-img" src="imagens/slide1.jpg" alt="Cobertura de prédios e moradias com painéis solares" />
               <span class="slide-badge" id="slide-badge">1 / 4 · Cobertura de prédios e moradias com painéis</span>
             </div>
             <div class="slide-dots">
@@ -423,8 +418,8 @@
             <p id="slide-desc" style="color:var(--muted); margin-bottom:1rem;">
               Instalar painéis solares em telhados de prédios residenciais e edifícios de bairro permite partilhar energia limpa entre vizinhos, apoiar famílias com menos recursos e evitar a ocupação de novos solos.
             </p>
-            <div class="note-box" style="margin-top:0;">
-              <strong>Por que importa para a cidadania:</strong> Famílias em casas arrendadas, prédios partilhados ou regiões isoladas enfrentam barreiras específicas de investimento e infraestrutura que exigem soluções coletivas e políticas públicas inclusivas.
+            <div class="note-box" id="slide-note" style="margin-top:0;">
+              <strong>Partilha no bairro:</strong> Quem não tem telhado próprio ou capital inicial pode beneficiar da geração coletiva em coberturas existentes.
             </div>
           </div>
         </div>
@@ -479,7 +474,7 @@
           <div class="sec-eyebrow">Visualização Interativa · 17 ODS</div>
           <h2>Gráfico polar de contributo para os ODS</h2>
           <p class="sec-sub">
-            Clique ou passe o cursor num dos 17 segmentos para ampliar o destaque no gráfico e ver ao lado um resumo curto sobre o ODS e o respetivo valor.
+            Clique ou passe o cursor num dos 17 segmentos para destacar o objetivo no gráfico e ver ao lado o resumo e o valor correspondente.
           </p>
         </div>
 
@@ -487,7 +482,7 @@
           <div class="polar-stage">
             <svg id="polar-chart" width="420" height="420" viewBox="-170 -170 340 340" style="max-width:100%; height:auto;" role="img" aria-label="Gráfico polar interativo dos 17 Objetivos de Desenvolvimento Sustentável"></svg>
             <div class="polar-readout" id="polar-readout">
-              Clique num segmento de 1 a 17 para ampliar e ver o detalhe ao lado.
+              Clique ou passe o cursor num segmento de 1 a 17 para ver o detalhe ao lado.
             </div>
           </div>
 
@@ -821,28 +816,32 @@
   <script>
     const slides = [
       {
-        img: "imagens/Telhados de edifícios e autoconsumo coletivo.jpg",
+        img: "imagens/slide1.jpg",
         badge: "1 / 4 · Cobertura de prédios e moradias com painéis",
         title: "Cobertura de prédios e moradias com painéis solares",
-        desc: "Instalar painéis solares em telhados de prédios residenciais e edifícios de bairro permite partilhar energia limpa entre vizinhos, apoiar famílias com menos recursos e evitar a ocupação de novos solos."
+        desc: "Instalar painéis solares em telhados de prédios residenciais e edifícios de bairro permite partilhar energia limpa entre vizinhos, apoiar famílias com menos recursos e evitar a ocupação de novos solos.",
+        note: "<strong>Partilha no bairro:</strong> Quem não tem telhado próprio ou capital inicial pode beneficiar da geração coletiva em coberturas existentes."
       },
       {
-        img: "imagens/Soluções renováveis em locais remotos e isolados.webp",
+        img: "imagens/slide2.webp",
         badge: "2 / 4 · Locais remotos e autonomia energética",
         title: "Soluções renováveis em locais remotos e isolados",
-        desc: "Em regiões afastadas das grandes redes ou com acesso difícil a infraestruturas, sistemas locais de energia renovável reduzem custos de transporte de combustível e aumentam a autonomia das comunidades."
+        desc: "Em regiões afastadas das grandes redes ou com acesso difícil a infraestruturas, sistemas locais de energia renovável reduzem custos de transporte de combustível e aumentam a autonomia das comunidades.",
+        note: "<strong>Autonomia territorial:</strong> Soluções locais reduzem a dependência de ligações longas e tornam o abastecimento mais resiliente."
       },
       {
-        img: "imagens/Energia para comunidades indígenas com justiça e escuta.jpg",
+        img: "imagens/slide3.jpg",
         badge: "3 / 4 · Energia renovável e comunidades indígenas",
         title: "Energia renovável para comunidades indígenas com respeito territorial",
-        desc: "Levar energia renovável a comunidades indígenas e tradicionais exige respeito pelos territórios, escuta das populações e soluções adaptadas à vida comunitária sem comprometer a floresta ou o solo."
+        desc: "Levar energia renovável a comunidades indígenas e tradicionais exige respeito pelos territórios, escuta das populações e soluções adaptadas à vida comunitária sem comprometer a floresta ou o solo.",
+        note: "<strong>Escuta e território:</strong> A transição justa respeita modos de vida, culturas locais e a proteção dos espaços comunitários."
       },
       {
-        img: "imagens/Moradias mais justas e cidadania participativa.jpg",
+        img: "imagens/slide4.jpg",
         badge: "4 / 4 · Cidadania energética e moradias justas",
         title: "Moradias justas e cidadania participativa",
-        desc: "A transição energética ganha força quando os cidadãos participam nas decisões, combatem a pobreza energética nas habitações e constroem bairros mais solidários."
+        desc: "A transição energética ganha força quando os cidadãos participam nas decisões, combatem a pobreza energética nas habitações e constroem bairros mais solidários.",
+        note: "<strong>Conforto e cidadania:</strong> Casas bem isoladas e políticas inclusivas protegem a saúde e a dignidade das famílias."
       }
     ];
 
@@ -852,6 +851,7 @@
     const slideBadge = document.getElementById("slide-badge");
     const slideTitle = document.getElementById("slide-title");
     const slideDesc = document.getElementById("slide-desc");
+    const slideNote = document.getElementById("slide-note");
     const dotBtns = document.querySelectorAll(".dot-btn");
     const toggleSlideBtn = document.getElementById("toggle-slide-btn");
 
@@ -863,15 +863,16 @@
       slideBadge.textContent = s.badge;
       slideTitle.textContent = s.title;
       slideDesc.textContent = s.desc;
+      slideNote.innerHTML = s.note;
       dotBtns.forEach((d, idx) => d.classList.toggle("active", idx === slideIdx));
     }
 
     dotBtns.forEach((d) => d.addEventListener("click", () => renderSlide(Number(d.dataset.slide))));
-    setInterval(() => { if (slidePlaying) renderSlide(slideIdx + 1); }, 4000);
+    setInterval(() => { if (slidePlaying) renderSlide(slideIdx + 1); }, 5000);
 
     toggleSlideBtn.addEventListener("click", () => {
       slidePlaying = !slidePlaying;
-      toggleSlideBtn.textContent = slidePlaying ? "⏸ Pausar (4s)" : "▶ Retomar (4s)";
+      toggleSlideBtn.textContent = slidePlaying ? "⏸ Pausar (5s)" : "▶ Retomar (5s)";
     });
 
     const pInfo = {
@@ -965,17 +966,15 @@
       return `M ${a.x.toFixed(2)} ${a.y.toFixed(2)} A ${rOut} ${rOut} 0 ${large} 1 ${b.x.toFixed(2)} ${b.y.toFixed(2)} L ${c.x.toFixed(2)} ${c.y.toFixed(2)} A ${rIn} ${rIn} 0 ${large} 0 ${d.x.toFixed(2)} ${d.y.toFixed(2)} Z`;
     }
 
-    function selectSdg(s, idx, enlargeCard = false) {
+    function selectSdg(s, idx) {
       barElements.forEach((b, i) => {
         const isSelected = i === idx;
-        b.setAttribute("opacity", isSelected ? "1" : (sdgs[i].score > 0 ? "0.78" : "0.14"));
-        b.setAttribute("transform", isSelected ? "scale(1.045)" : "scale(1)");
+        b.setAttribute("opacity", isSelected ? "1" : (sdgs[i].score > 0 ? "0.75" : "0.14"));
       });
       outerElements.forEach((o, i) => {
         const isSelected = i === idx;
-        o.setAttribute("transform", isSelected ? "scale(1.03)" : "scale(1)");
         o.setAttribute("stroke", isSelected ? "#0b2545" : "none");
-        o.setAttribute("stroke-width", isSelected ? "1.6" : "0");
+        o.setAttribute("stroke-width", isSelected ? "2" : "0");
       });
 
       polarReadout.innerHTML = `ODS ${s.n} · ${s.name} — Valor: <strong>${s.score}/5</strong>`;
@@ -985,13 +984,6 @@
       odsCardTitle.textContent = s.name;
       odsCardDesc.textContent = s.desc;
       odsSideCard.style.borderColor = s.color;
-
-      if (enlargeCard) {
-        odsSideCard.classList.remove("expanded-pulse");
-        void odsSideCard.offsetWidth;
-        odsSideCard.classList.add("expanded-pulse");
-        setTimeout(() => odsSideCard.classList.remove("expanded-pulse"), 320);
-      }
     }
 
     [1, 2, 3, 4, 5].forEach((level) => {
@@ -1011,7 +1003,6 @@
       outerArc.setAttribute("d", arcSector(rOuter - 7, rOuter, startA, endA));
       outerArc.setAttribute("fill", s.color);
       outerArc.style.cursor = "pointer";
-      outerArc.style.transition = "transform 0.18s ease";
       outerElements.push(outerArc);
       polarSvg.appendChild(outerArc);
 
@@ -1019,17 +1010,16 @@
       const barArc = document.createElementNS("http://www.w3.org/2000/svg", "path");
       barArc.setAttribute("d", arcSector(rCenter, Math.max(rCenter, barRadius), startA, endA));
       barArc.setAttribute("fill", s.color);
-      barArc.setAttribute("opacity", s.score > 0 ? "0.78" : "0.14");
+      barArc.setAttribute("opacity", s.score > 0 ? "0.75" : "0.14");
       barArc.style.cursor = "pointer";
-      barArc.style.transition = "opacity 0.18s ease, transform 0.18s ease";
+      barArc.style.transition = "opacity 0.15s ease";
       barElements.push(barArc);
 
-      const onHover = () => selectSdg(s, idx, false);
-      const onClick = () => selectSdg(s, idx, true);
+      const onActivate = () => selectSdg(s, idx);
 
       [outerArc, barArc].forEach((el) => {
-        el.addEventListener("mouseenter", onHover);
-        el.addEventListener("click", onClick);
+        el.addEventListener("mouseenter", onActivate);
+        el.addEventListener("click", onActivate);
       });
       polarSvg.appendChild(barArc);
 
@@ -1043,8 +1033,8 @@
       label.setAttribute("fill", s.color);
       label.style.cursor = "pointer";
       label.textContent = s.n;
-      label.addEventListener("mouseenter", onHover);
-      label.addEventListener("click", onClick);
+      label.addEventListener("mouseenter", onActivate);
+      label.addEventListener("click", onActivate);
       polarSvg.appendChild(label);
     });
 
@@ -1060,7 +1050,7 @@
     hubTxt.textContent = "17 ODS";
     polarSvg.appendChild(hubTxt);
 
-    selectSdg(sdgs[6], 6, false);
+    selectSdg(sdgs[6], 6);
 
     const cerSteps = [
       {
